@@ -1,3 +1,4 @@
+```text
 +-----------------------------------------------------------------------------------------------------------------------------------------+
 |                                    TIER 1: PRESENTATION & CLIENT EDGE (Bedside Handheld, Web & Workstation)                             |
 |  [Nurse Mobile (Offline SQLite)]        [Doctor & Supervisor Web Observatory]          [Desktop Clinical Workstation & Heavy Analytics] |
@@ -33,3 +34,5 @@
 |                                    TIER 5: CLOUD DEPLOYMENTS, FIREBASE SERVICES & DEVMLOPS                                              |
 |  [Cloud Run / Functions (APIs)]  [Firebase Platform (Auth, FCM, Crashlytics)]  [DevMLOps Pipeline]  [Model Serving (Triton / Vertex)]   |
 +-----------------------------------------------------------------------------------------------------------------------------------------+
+```
+
