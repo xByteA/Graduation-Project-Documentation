@@ -1,0 +1,8 @@
+.agents/
+specs/
+docs/
+requirements/
+scripts/
+data-visualization/dataset_11.csv
+.vs/
+.vscode/
