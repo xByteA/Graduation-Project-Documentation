@@ -1,0 +1,840 @@
+<?xml version="1.0" ?>
+<mxfile host="Electron" modified="2026-11-03T00:15:00.000Z" agent="Antigravity Architect" version="24.0.0" type="device">
+  <diagram id="tab-combined" name="1. System + Component Bag (All-in-One)">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3350" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c_sim_banner" value="&lt;b style='font-size:16px;color:#38BDF8;'&gt;1. SIMPLIFIED LAYERED SYSTEM ARCHITECTURE (Self-Evolving CDSS)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11px;color:#CBD5E1;'&gt;Clean macro-level overview of the 4 system layers. Drag components from the Component Bag (Right) to build custom views.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F172A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_l1_bg" value="LAYER 1: PRESENTATION CLIENTS &amp; CLINICAL RESPONSIBILITIES" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#0B132B;strokeColor=#38BDF8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#38BDF8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="1220" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_web" value="&lt;b&gt;🌐 Web Portal&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#38BDF8'/&gt;• Doctor / Nurse / Patient Comms&lt;br/&gt;• Remote Record Monitoring&lt;br/&gt;• Cloud Services Center&lt;br/&gt;• Heavy DB Backup Trigger" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="165" width="220" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_mobile" value="&lt;b&gt;📱 Mobile App (Bedside)&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#38BDF8'/&gt;• Short &amp; Long-Term Data Gathering&lt;br/&gt;• Offline/Online Session Persistence&lt;br/&gt;• Per-Session Risk Profiles&lt;br/&gt;• Nurse Decision Support" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="305" y="165" width="230" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_desktop" value="&lt;b&gt;🖥️ Desktop Workstation&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#38BDF8'/&gt;• Main Dashboards (Session &amp; History)&lt;br/&gt;• Session &amp; Patient Action Centers&lt;br/&gt;• Direct Heavy DB Access&lt;br/&gt;• Offline-Capable Mode" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="555" y="165" width="230" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_nurse_resp" value="&lt;b&gt;👩‍⚕️ Nurse Responsibilities&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#60A5FA'/&gt;• Time-Constrained Warnings&lt;br/&gt;• Early Symptom Intervention&lt;br/&gt;• Machine Config Optimization&lt;br/&gt;• Predictive Risk Analysis" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="805" y="165" width="205" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_doc_resp" value="&lt;b&gt;👨‍⚕️ Doctor Responsibilities&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#60A5FA'/&gt;• Patient Registry &amp; Long-Term CDSS&lt;br/&gt;• Electrolyte, Acidosis &amp; Anemia&lt;br/&gt;• ADE Drug Conflict Mitigation&lt;br/&gt;• CDSS Decision Validation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="165" width="205" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_client_bus" value="&lt;b&gt;Unified Client Communication &amp; Local Persistence Bus&lt;/b&gt; (Local SQLite WAL • Session State Cache • Real-Time Streams)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="300" width="1170" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_l2_bg" value="LAYER 2: AUTHENTICATION, MEDICAL VALIDATION, SYNC BROKER &amp; UNIT QUALITY (QAPI)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#131129;strokeColor=#C084FC;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#C084FC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="390" width="1220" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_auth_mod" value="&lt;b&gt;🔐 Auth, RBAC &amp; Medical Validation&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#C084FC'/&gt;• RBAC: Admins → Doctors → Nurses → Patients&lt;br/&gt;• De-Identification &amp; Attack Surface Control&lt;br/&gt;• Data Integrity: Patient-Data Correlation Check" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="435" width="370" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_sync_mod" value="&lt;b&gt;🔄 Bi-Directional Sync &amp; Outbox Engine&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#34D399'/&gt;• Syncs Mobile SQLite ↔ Cloud ↔ Desktop&lt;br/&gt;• Session State &amp; Offline Queue Persistence&lt;br/&gt;• Routes Doctor Directives &amp; Real-Time Alerts" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="435" width="380" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_qapi_mod" value="&lt;b&gt;📊 Unit Quality Score &amp; QAPI Monitoring&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#FB923C'/&gt;• Per-Unit Anomaly Detection &amp; QAPI Metrics&lt;br/&gt;• Water Room Fault Detection &amp; Monitoring&lt;br/&gt;• Staff Comms Quality &amp; Weekly Clinical KPIs" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="865" y="435" width="370" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_l3_bg" value="LAYER 3: PROCESSING — PATIENT RISK PROFILE &amp; ADAPTIVE AI / ML DECISION SUPPORT" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#091E1A;strokeColor=#10B981;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#34D399;" vertex="1" parent="1">
+          <mxGeometry x="40" y="605" width="1220" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_risk_profile" value="&lt;b&gt;🩺 Patient Risk Profile &amp; Medical CDSS&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#10B981'/&gt;• &lt;b&gt;ADE Mitigation:&lt;/b&gt; Conflicting meds &amp; prescription decision trees&lt;br/&gt;• &lt;b&gt;Time-Constrained Warnings:&lt;/b&gt; Immediate session config &amp; incidents&lt;br/&gt;• &lt;b&gt;Preventive Measures:&lt;/b&gt; Hyperkalemia, Hyponatremia, Acidosis, Anemia, Seizure&lt;br/&gt;• &lt;b&gt;Long-Range:&lt;/b&gt; Lab trend analysis &amp; admission complication risk" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="650" width="560" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_medgemma_box" value="&lt;b&gt;🧠 MedGemma &amp; Module Query System&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#FB923C'/&gt;• &lt;b&gt;Inputs:&lt;/b&gt; New Incident + Patient Data&lt;br/&gt;• &lt;b&gt;Query System:&lt;/b&gt; Used Model + Input Data Row&lt;br/&gt;• &lt;b&gt;Evolution:&lt;/b&gt; Add / Update Predictive Models" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="650" y="650" width="285" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_ml_cluster" value="&lt;b&gt;🤖 Expandable ML Module&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#FB923C'/&gt;• Dynamically Expands / Shrinks Over Time&lt;br/&gt;• &lt;b&gt;ML Model 1 .. ML Model 4&lt;/b&gt; (Parallel)&lt;br/&gt;• Outputs Unified &lt;b&gt;Prediction(s)&lt;/b&gt;&lt;br/&gt;• Feeds Preventive &amp; Predictive CDSS" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="955" y="650" width="280" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_l4_bg" value="LAYER 4: BASE INFRASTRUCTURE — CRUD CONTROLLERS, CLINICAL STORES, DATA LAKE &amp; DEVMLOPS" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#11112C;strokeColor=#818CF8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#A5B4FC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="895" width="1220" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_crud_box" value="&lt;b&gt;⚙️ Staff &amp; Patient CRUD&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#818CF8'/&gt;• &lt;b&gt;Patients CRUD&lt;/b&gt; (Core Registry)&lt;br/&gt;• &lt;b&gt;Doctors CRUD&lt;/b&gt; &amp; &lt;b&gt;Nurses CRUD&lt;/b&gt;&lt;br/&gt;• Collective Staff &amp; Unit Data&lt;br/&gt;• Unit Analysis Record (Quality Store)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="940" width="360" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_fhir_lake" value="&lt;b&gt;🗄️ Clinical Stores &amp; Medication Data Lake&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#818CF8'/&gt;• &lt;b&gt;Patients FHIR Record&lt;/b&gt; → Patient Store &amp; Med History&lt;br/&gt;• &lt;b&gt;Medication Pool / Data Lake&lt;/b&gt; → Collective Patient Records&lt;br/&gt;• &lt;b&gt;Patient Analysis Store&lt;/b&gt; (Longitudinal Analytics)&lt;br/&gt;• Real-Time Operational DB + Heavy Analytical DB" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="450" y="940" width="440" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_devmlops_box" value="&lt;b&gt;☁️ AI/ML DevMLOps &amp; Backups&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#FB923C'/&gt;• &lt;b&gt;AI/ML DevMLOps Infrastructure&lt;/b&gt;&lt;br/&gt;• Continuous Model Retraining (Time-Skip)&lt;br/&gt;• Heavy DB Automated Backups &amp; PITR&lt;br/&gt;• Cloud Services Center" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="915" y="940" width="320" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_e1" value="Auth &amp; Correlation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C084FC;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="c_sim_client_bus" target="c_sim_auth_mod">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_e2" value="Bi-Directional Sync" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34D399;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="c_sim_client_bus" target="c_sim_sync_mod">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_e3" value="Unit &amp; KPI Telemetry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FB923C;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="c_sim_client_bus" target="c_sim_qapi_mod">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_e4" value="Validated Session &amp; Patient Stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10B981;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="c_sim_sync_mod" target="c_sim_risk_profile">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_e5" value="Incidents &amp; Patient Data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FB923C;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="c_sim_sync_mod" target="c_sim_medgemma_box">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_e6" value="Query &amp; Model Selection" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FB923C;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="c_sim_medgemma_box" target="c_sim_ml_cluster">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_e7" value="CRUD Operations" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#818CF8;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="c_sim_auth_mod" target="c_sim_crud_box">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_e8" value="Read/Write FHIR &amp; Lake" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#818CF8;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="c_sim_risk_profile" target="c_sim_fhir_lake">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sim_e9" value="Retraining &amp; Model Updates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FB923C;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="c_sim_devmlops_box" target="c_sim_ml_cluster">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_header" value="&lt;b style='font-size:16px;color:#FBBF24;'&gt;2. MODULAR COMPONENT, FEATURE &amp; SYNC PAYLOAD BAG (Drag &amp; Drop Kit)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11px;color:#CBD5E1;'&gt;Every block below is an independent, self-contained card. Copy (Ctrl+C / Ctrl+D) or drag any block to wire up custom DFDs, Client diagrams, or Architecture views without re-typing.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F172A;strokeColor=#FBBF24;fontColor=#F8FAFC;strokeWidth=2;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="40" width="1920" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_tray_a" value="📦 BAG A: SYNC &amp; DATA FLOW PAYLOADS (Drop between modules or on arrows so you never re-type what is synced)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#18181B;strokeColor=#FBBF24;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="120" width="1920" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_pay_doc_sync" value="&lt;b&gt;🔄 [Sync Payload] Doctor ↔ Sync Module&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Doctor → Sync:&lt;/b&gt; Prescriptions, UF/Dialysate Orders, Excuse Approvals, CDSS Validations&lt;br/&gt;• &lt;b&gt;Sync → Doctor:&lt;/b&gt; Live Session States, Critical Alerts, Lab Trends, Registry Updates" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="165" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_pay_nurse_sync" value="&lt;b&gt;🔄 [Sync Payload] Nurse Mobile ↔ Sync Module&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Nurse → Sync:&lt;/b&gt; Pre/Post Weight, BP (SBP/DBP/MAP), SpO2, Temp, eMAR Δt, Incidents&lt;br/&gt;• &lt;b&gt;Sync → Nurse:&lt;/b&gt; Assigned Patient Queue, Doctor Directives, Session Config, Warnings" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1970" y="165" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_pay_desk_db" value="&lt;b&gt;🔄 [Sync Payload] Desktop ↔ Heavy DB &amp; Cache&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Reads:&lt;/b&gt; Longitudinal History (140+ Sessions), FHIR Records, Medication Pool, Unit KPIs&lt;br/&gt;• &lt;b&gt;Writes:&lt;/b&gt; Master Care Plans, Schedule Overrides, Local Offline Cache Sync" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="2600" y="165" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_pay_ai_in" value="&lt;b&gt;📥 [Data Payload] Input Data Row → AI / MedGemma&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Input Vector:&lt;/b&gt; Patient Data + New Incident Flag + Active Vitals + Recent Labs&lt;br/&gt;• &lt;b&gt;Query Meta:&lt;/b&gt; Used Model ID, Time-Skip Window, Clinical Context Prompt" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="260" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_pay_ai_out" value="&lt;b&gt;📤 [Data Payload] CDSS / AI → Clinical Interfaces&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Outputs:&lt;/b&gt; Prediction(s), IDH Risk %, Top 3 TreeSHAP Drivers, ADE Conflict Alerts&lt;br/&gt;• &lt;b&gt;Actions:&lt;/b&gt; 1-Tap Corrective Suggestions (Reduce UF, Cool Dialysate, Saline Bolus)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1970" y="260" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_pay_archive" value="&lt;b&gt;💾 [Data Payload] Session End → Heavy DB &amp; Backup&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Validated Bundle:&lt;/b&gt; Full Session Flowsheet, eMAR Log, Resolved Incidents&lt;br/&gt;• &lt;b&gt;Targets:&lt;/b&gt; Patients FHIR Record, Patient Store, Med History, PITR Cold Backup" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="2600" y="260" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_0" value="💊 Prescriptions &amp; ADE" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_1" value="🩺 Vitals (BP/SpO2/Temp)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1497" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_2" value="⚖️ Dry &amp; Arrival Weight" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1654" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_3" value="💉 eMAR &amp; Δt Time-Gap" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1811" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_4" value="📋 Session Config (Qb/Qd/UF)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1968" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_5" value="🚨 Incident &amp; Complication" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2125" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_6" value="🧬 Patient FHIR Record" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2282" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_7" value="🧪 Lab Panel &amp; Electrolytes" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2439" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_8" value="🤖 ML Prediction(s)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2596" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_9" value="🧠 MedGemma Prompt/Plan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2753" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_10" value="💧 Water Room &amp; QAPI" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2910" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_chip_11" value="🔐 Auth Token &amp; RBAC" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3067" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_tray_b" value="🖥️ BAG B: PRESENTATION CLIENTS &amp; ROLE RESPONSIBILITIES (Web, Mobile, Desktop, Nurse &amp; Doctor Modules)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#0B132B;strokeColor=#38BDF8;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="430" width="1920" height="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_web_root" value="&lt;b&gt;🌐 Web Client&lt;/b&gt;&lt;br/&gt;(Presentation Module)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="475" width="280" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_web_comms" value="&lt;b&gt;Patient / Nurse / Doctor Comms&lt;/b&gt;&lt;br/&gt;Mainly for inter-role communication" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="535" width="280" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_web_doc_mon" value="&lt;b&gt;Doctor Comms &amp; Remote Monitoring&lt;/b&gt;&lt;br/&gt;Crucial for remote patient record review" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="590" width="280" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_web_cloud" value="&lt;b&gt;Cloud Services Center&lt;/b&gt;&lt;br/&gt;Web-hosted cloud management hub" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="645" width="135" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_web_backup" value="&lt;b&gt;Heavy DB Backups&lt;/b&gt;&lt;br/&gt;Backup management" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1485" y="645" width="135" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_web_vuln" value="⚠️ &lt;b&gt;Highly Vulnerable&lt;/b&gt; (Requires Attack Surface Control)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#450A0A;strokeColor=#F87171;fontColor=#FCA5A5;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="700" width="280" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mob_root" value="&lt;b&gt;📱 Mobile Client&lt;/b&gt;&lt;br/&gt;(Bedside Handheld Module)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1645" y="475" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mob_gather" value="&lt;b&gt;Data Gathering&lt;/b&gt;&lt;br/&gt;• Short-Term (Hourly session vitals)&lt;br/&gt;• Long-Term (Cross-session tracking)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1645" y="535" width="300" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mob_online" value="&lt;b&gt;Online / Offline Capabilities&lt;/b&gt;&lt;br/&gt;• Data Saving (Local SQLite)&lt;br/&gt;• Session State Persistence" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1645" y="600" width="300" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mob_risk" value="&lt;b&gt;Per-Session Risk Profiles&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1645" y="665" width="145" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mob_ncdss" value="&lt;b&gt;Nurse Decision Support&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1800" y="665" width="145" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mob_comm" value="&lt;b&gt;Mainly for Bedside Communication&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#7DD3FC;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1645" y="710" width="300" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_desk_root" value="&lt;b&gt;🖥️ Desktop Client&lt;/b&gt;&lt;br/&gt;(Workstation Module)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1970" y="475" width="320" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_desk_dash" value="&lt;b&gt;Main Dashboards&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;Session State&lt;/b&gt; (Live ward tracking)&lt;br/&gt;• &lt;b&gt;Patient Risk Profile&lt;/b&gt; (Per-Session &amp; Per-History)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1970" y="535" width="320" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_desk_act" value="&lt;b&gt;Main Action &amp; Analysis Center&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;Session Action Center&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;Patient Action Center&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1970" y="605" width="320" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_desk_hdb" value="&lt;b&gt;Access to Main Heavy DB&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1970" y="670" width="155" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_desk_off" value="&lt;b&gt;May Be Offline&lt;/b&gt; (Local cache)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2135" y="670" width="155" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_n_resp_root" value="&lt;b&gt;👩‍⚕️ Nurses Decision Support System&lt;/b&gt;&lt;br/&gt;(Nurse Responsibilities Group)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="475" width="420" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_n_resp_1" value="&lt;b&gt;Time-Constrained Warnings&lt;/b&gt;&lt;br/&gt;Immediate bedside alerts &amp; eMAR timers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="535" width="205" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_n_resp_2" value="&lt;b&gt;Early Symptom-Based Intervention&lt;/b&gt;&lt;br/&gt;Rapid bedside protocol execution" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2530" y="535" width="205" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_n_resp_3" value="&lt;b&gt;Predictive Risk Analysis&lt;/b&gt;&lt;br/&gt;Session collapse &amp; trend warnings" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="605" width="205" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_n_resp_4" value="&lt;b&gt;Machine Config Optimization&lt;/b&gt;&lt;br/&gt;Dialysate temp, UF rate &amp; flow tuning" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2530" y="605" width="205" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_d_resp_root" value="&lt;b&gt;👨‍⚕️ Doctor Responsibilities (For Doctor)&lt;/b&gt;&lt;br/&gt;(Long-Term &amp; Medical Decision Support)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2760" y="475" width="460" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_d_resp_reg" value="&lt;b&gt;Patient Registry&lt;/b&gt;&lt;br/&gt;Onboarding &amp; master chart" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2760" y="535" width="145" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_d_resp_lt" value="&lt;b&gt;Long-Term CDSS&lt;/b&gt;&lt;br/&gt;ADE + Decision Validation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2915" y="535" width="150" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_d_resp_val" value="&lt;b&gt;Decision Validation&lt;/b&gt;&lt;br/&gt;Physician sign-off / override" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3075" y="535" width="145" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_d_resp_elec" value="&lt;b&gt;Electrolyte &amp; Acidosis Control&lt;/b&gt;&lt;br/&gt;Hyperkalemia, Hyponatremia, Hypermagnesemia, Hypercalcemia, Metabolic Acidosis" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2760" y="600" width="225" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_d_resp_adm" value="&lt;b&gt;Dialysis Complications → Admission&lt;/b&gt;&lt;br/&gt;Long-range hospitalization risk" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2995" y="600" width="225" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_d_resp_chr" value="&lt;b&gt;Chronic Disease Management&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2760" y="675" width="225" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_d_resp_ane" value="&lt;b&gt;Anemia Control&lt;/b&gt; (Hb / EPO / Iron)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2995" y="675" width="225" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_tray_c" value="🔐 BAG C: AUTHENTICATION, SECURITY, SYNCING &amp; UNIT QUALITY MONITORING MODULES" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#131129;strokeColor=#C084FC;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="770" width="945" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_sec_ins" value="&lt;b&gt;🛡️ Security Insurance Root&lt;/b&gt;&lt;br/&gt;Master Security &amp; Validation Gate" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="815" width="280" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_sec_auth" value="&lt;b&gt;Authorization &amp; Authentication Control&lt;/b&gt;&lt;br/&gt;RBAC Chain: &lt;b&gt;Admins → Doctors → Nurses → Patients&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="875" width="280" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_sec_deid" value="&lt;b&gt;De-Identification Module&lt;/b&gt;&lt;br/&gt;Anonymizes patient PII for analytics/ML" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="935" width="280" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_sec_atk" value="&lt;b&gt;Attack Surface Control&lt;/b&gt;&lt;br/&gt;Perimeter protection for Web/Cloud" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="990" width="280" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_sec_int" value="&lt;b&gt;✅ Medical Data Integrity Validator&lt;/b&gt;&lt;br/&gt;&lt;i&gt;&quot;Does this data correlate to this particular patient?&quot;&lt;/i&gt;&lt;br/&gt;Prevents wrong-patient record injection" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="815" width="290" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_sync_hub" value="&lt;b&gt;🔄 Bi-Directional Sync &amp; Outbox Module&lt;/b&gt;&lt;br/&gt;• Local SQLite WAL ↔ Cloud Firestore&lt;br/&gt;• Session State Persistence &amp; Delta Sync&lt;br/&gt;• Offline Queue &amp; Conflict Resolution" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="900" width="290" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_roles_strip" value="&lt;b&gt;RBAC Chips:&lt;/b&gt; [Admin] [Doctor] [Nurse] [Patient]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#E9D5FF;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="995" width="290" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_qapi_root" value="&lt;b&gt;📊 Per-Unit Anomaly Detection&lt;/b&gt;&lt;br/&gt;(Unit Quality Score &amp; Monitoring Root)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1950" y="815" width="295" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_qapi_water" value="&lt;b&gt;💧 Water Room Fault Detection&lt;/b&gt;&lt;br/&gt;RO conductivity, pressure &amp; endotoxin monitoring" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1950" y="875" width="295" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_qapi_met" value="&lt;b&gt;📈 QAPI Metrics Engine&lt;/b&gt;&lt;br/&gt;Quality Assurance &amp; Performance Improvement" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1950" y="933" width="295" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_qapi_comm" value="&lt;b&gt;💬 Staff Comms Quality → Weekly KPIs&lt;/b&gt;&lt;br/&gt;Tracks handoff latency &amp; weekly clinical KPIs" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1950" y="988" width="295" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_tray_d" value="🩺 BAG D: PATIENT RISK PROFILE &amp; MEDICAL DECISION SUPPORT MODULES" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#091E1A;strokeColor=#10B981;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="2295" y="770" width="945" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_core" value="&lt;b&gt;⚕️ Medical Decision Support System (MDSS)&lt;/b&gt;&lt;br/&gt;Core Clinical Rules &amp; Prescription Support Router" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="815" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_ade" value="&lt;b&gt;💊 Adverse Drug Events (ADE) Mitigation&lt;/b&gt;&lt;br/&gt;Detects conflicting medications &amp; nephrotoxic pairs" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="875" width="300" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_tree" value="&lt;b&gt;🌳 Prescription &amp; Algorithmic Warnings&lt;/b&gt;&lt;br/&gt;Decision-tree viable clinical rule engine" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="933" width="300" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_psup" value="&lt;b&gt;📝 Prescription Support Module&lt;/b&gt;&lt;br/&gt;Dosing &amp; dialyzer clearance guidance" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="988" width="300" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_time" value="&lt;b&gt;⏱️ Time-Constrained Warnings&lt;/b&gt;&lt;br/&gt;Real-time bedside threshold triggers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2630" y="815" width="285" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_imm" value="&lt;b&gt;⚡ Immediate Session Config&lt;/b&gt;&lt;br/&gt;Dynamic UF, Qb, Qd &amp; dialysate temp tuning" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2630" y="875" width="285" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_inc" value="&lt;b&gt;🚨 Incident Management&lt;/b&gt;&lt;br/&gt;1-tap complication logging &amp; bolus/cooling actions" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2630" y="933" width="285" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_lab" value="&lt;b&gt;🔬 Lab Results Trend Analysis&lt;/b&gt;&lt;br/&gt;Longitudinal biomarker drift detection (High Compute)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2630" y="988" width="285" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_chr" value="&lt;b&gt;📅 Chronic Disease Management (Long-Range)&lt;/b&gt;&lt;br/&gt;Longitudinal progression &amp; comorbidity tracking" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2930" y="815" width="290" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_comp" value="&lt;b&gt;🏥 Dialysis Complications → Admission&lt;/b&gt;&lt;br/&gt;Long-range hospitalization risk predictor" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2930" y="875" width="290" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_mdss_prev" value="&lt;b&gt;🛡️ Preventive Measures &amp; Active Mitigation&lt;/b&gt;&lt;br/&gt;Hyperkalemia, Hyponatremia, Hypermagnesemia, Hypercalcemia, Metabolic Acidosis, Anemia, Seizure" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="2930" y="933" width="290" height="103" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_tray_e" value="🧠 BAG E: ADAPTIVE PREVENTIVE &amp; PREDICTIVE AI (MedGemma, Query System &amp; Expandable ML)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#271206;strokeColor=#FB923C;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="1070" width="945" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_in_inc" value="&lt;b&gt;📥 Input: New Incident&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="1115" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_in_pat" value="&lt;b&gt;📥 Input: Patient Data&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1490" y="1115" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_medgemma" value="&lt;b&gt;🧠 MedGemma Engine&lt;/b&gt;&lt;br/&gt;Clinical LLM Orchestrator &amp; Medical Reasoner" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="1165" width="290" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_add_mod" value="&lt;b&gt;➕ Add / Update Predictive or Preventive Model&lt;/b&gt;&lt;br/&gt;Dynamic model lifecycle controller" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="1230" width="290" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_pred_out" value="&lt;b&gt;🎯 Prediction(s) Output&lt;/b&gt;&lt;br/&gt;Unified risk scores &amp; preventive alerts" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="1282" width="290" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_qsys" value="&lt;b&gt;🔍 Module Query System&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;Used Model&lt;/b&gt; (Active model selector)&lt;br/&gt;• &lt;b&gt;Input Data Row&lt;/b&gt; (Feature vector)&lt;br/&gt;• &lt;b&gt;Input Formatter&lt;/b&gt; (Normalized tensor)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1645" y="1115" width="280" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_ml_cont" value="&lt;b&gt;📦 Machine Learning Module Container&lt;/b&gt;&lt;br/&gt;&lt;i&gt;(Can expand or shrink over time)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1645" y="1230" width="280" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_m1" value="&lt;b&gt;🤖 ML Model 1&lt;/b&gt;&lt;br/&gt;(IDH Collapse / SHAP)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1940" y="1115" width="145" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_m2" value="&lt;b&gt;🤖 ML Model 2&lt;/b&gt;&lt;br/&gt;(Lab Trend Anomaly)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2100" y="1115" width="145" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_m3" value="&lt;b&gt;🤖 ML Model 3&lt;/b&gt;&lt;br/&gt;(Admission Risk)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1940" y="1225" width="145" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_ai_m4" value="&lt;b&gt;🤖 ML Model 4&lt;/b&gt;&lt;br/&gt;(Anemia / ESA Dosing)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2100" y="1225" width="145" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_tray_f" value="🗄️ BAG F: BASE INFRASTRUCTURE, CRUD CONTROLLERS, CLINICAL STORES, DATA LAKE &amp; DEVMLOPS" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#11112C;strokeColor=#818CF8;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="2295" y="1070" width="945" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_inf_root" value="&lt;b&gt;🏗️ Main Infrastructure&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="1115" width="200" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_crud_pat" value="&lt;b&gt;Patients CRUD&lt;/b&gt; (Real-Time)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="1165" width="200" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_crud_doc" value="&lt;b&gt;Doctors CRUD&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="1208" width="95" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_crud_nur" value="&lt;b&gt;Nurses CRUD&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2420" y="1208" width="95" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_st_staff" value="&lt;b&gt;Collective Staff &amp; Unit Data&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="1252" width="200" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_st_uana" value="&lt;b&gt;Unit Analysis Record&lt;/b&gt; (Quality Store)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="1292" width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_st_fhir" value="&lt;b&gt;🧬 Patients FHIR Record&lt;/b&gt;&lt;br/&gt;Standardized clinical record" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2530" y="1115" width="220" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_st_pstore" value="&lt;b&gt;🗄️ Patient Store&lt;/b&gt;&lt;br/&gt;Operational patient DB" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2530" y="1173" width="220" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_st_mhist" value="&lt;b&gt;💊 Patient Medication History&lt;/b&gt;&lt;br/&gt;Per-patient longitudinal eMAR" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2530" y="1228" width="220" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_st_sqlite" value="&lt;b&gt;📱 Local SQLite Edge DB&lt;/b&gt;&lt;br/&gt;Offline-first bedside store" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2530" y="1282" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_st_mpool" value="&lt;b&gt;🌊 Patients Medication Pool / Data Lake&lt;/b&gt;&lt;br/&gt;Multi-patient drug &amp; interaction lake" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2765" y="1115" width="235" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_st_coll" value="&lt;b&gt;📚 Collective Patient Records&lt;/b&gt;&lt;br/&gt;Population-wide clinical warehouse" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2765" y="1173" width="235" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_st_pana" value="&lt;b&gt;📊 Patient Analysis Store&lt;/b&gt;&lt;br/&gt;Processed analytical feature store" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2765" y="1228" width="235" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_st_fstore" value="&lt;b&gt;🔥 Cloud Firestore (Real-Time)&lt;/b&gt;&lt;br/&gt;Live ward &amp; directive sync store" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2765" y="1282" width="235" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_inf_mlops" value="&lt;b&gt;🚀 AI/ML DevMLOps Infrastructure&lt;/b&gt;&lt;br/&gt;&lt;i&gt;(Time-Skip Batch Compute)&lt;/i&gt;&lt;br/&gt;Retraining, registry &amp; drift monitor" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3015" y="1115" width="205" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_inf_bkp" value="&lt;b&gt;💾 Heavy DB Backup &amp; PITR&lt;/b&gt;&lt;br/&gt;Encrypted snapshots &amp; cold buckets" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3015" y="1205" width="205" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_leg_hi" value="🔴 &lt;b&gt;High Compute • Not Real-Time&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#431407;strokeColor=#FB923C;fontColor=#FDBA74;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3015" y="1265" width="205" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bag_leg_lo" value="🟢 &lt;b&gt;Low Compute • Real-Time&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#064E3B;strokeColor=#34D399;fontColor=#6EE7B7;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3015" y="1298" width="205" height="26" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab-layered" name="2. Simplified Layered System Only">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1350" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="l_sim_banner" value="&lt;b style='font-size:16px;color:#38BDF8;'&gt;1. SIMPLIFIED LAYERED SYSTEM ARCHITECTURE (Self-Evolving CDSS)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11px;color:#CBD5E1;'&gt;Clean macro-level overview of the 4 system layers. Drag components from the Component Bag (Right) to build custom views.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F172A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_l1_bg" value="LAYER 1: PRESENTATION CLIENTS &amp; CLINICAL RESPONSIBILITIES" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#0B132B;strokeColor=#38BDF8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#38BDF8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="1220" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_web" value="&lt;b&gt;🌐 Web Portal&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#38BDF8'/&gt;• Doctor / Nurse / Patient Comms&lt;br/&gt;• Remote Record Monitoring&lt;br/&gt;• Cloud Services Center&lt;br/&gt;• Heavy DB Backup Trigger" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="165" width="220" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_mobile" value="&lt;b&gt;📱 Mobile App (Bedside)&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#38BDF8'/&gt;• Short &amp; Long-Term Data Gathering&lt;br/&gt;• Offline/Online Session Persistence&lt;br/&gt;• Per-Session Risk Profiles&lt;br/&gt;• Nurse Decision Support" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="305" y="165" width="230" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_desktop" value="&lt;b&gt;🖥️ Desktop Workstation&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#38BDF8'/&gt;• Main Dashboards (Session &amp; History)&lt;br/&gt;• Session &amp; Patient Action Centers&lt;br/&gt;• Direct Heavy DB Access&lt;br/&gt;• Offline-Capable Mode" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="555" y="165" width="230" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_nurse_resp" value="&lt;b&gt;👩‍⚕️ Nurse Responsibilities&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#60A5FA'/&gt;• Time-Constrained Warnings&lt;br/&gt;• Early Symptom Intervention&lt;br/&gt;• Machine Config Optimization&lt;br/&gt;• Predictive Risk Analysis" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="805" y="165" width="205" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_doc_resp" value="&lt;b&gt;👨‍⚕️ Doctor Responsibilities&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#60A5FA'/&gt;• Patient Registry &amp; Long-Term CDSS&lt;br/&gt;• Electrolyte, Acidosis &amp; Anemia&lt;br/&gt;• ADE Drug Conflict Mitigation&lt;br/&gt;• CDSS Decision Validation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="165" width="205" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_client_bus" value="&lt;b&gt;Unified Client Communication &amp; Local Persistence Bus&lt;/b&gt; (Local SQLite WAL • Session State Cache • Real-Time Streams)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="300" width="1170" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_l2_bg" value="LAYER 2: AUTHENTICATION, MEDICAL VALIDATION, SYNC BROKER &amp; UNIT QUALITY (QAPI)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#131129;strokeColor=#C084FC;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#C084FC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="390" width="1220" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_auth_mod" value="&lt;b&gt;🔐 Auth, RBAC &amp; Medical Validation&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#C084FC'/&gt;• RBAC: Admins → Doctors → Nurses → Patients&lt;br/&gt;• De-Identification &amp; Attack Surface Control&lt;br/&gt;• Data Integrity: Patient-Data Correlation Check" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="435" width="370" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_sync_mod" value="&lt;b&gt;🔄 Bi-Directional Sync &amp; Outbox Engine&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#34D399'/&gt;• Syncs Mobile SQLite ↔ Cloud ↔ Desktop&lt;br/&gt;• Session State &amp; Offline Queue Persistence&lt;br/&gt;• Routes Doctor Directives &amp; Real-Time Alerts" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="435" width="380" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_qapi_mod" value="&lt;b&gt;📊 Unit Quality Score &amp; QAPI Monitoring&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#FB923C'/&gt;• Per-Unit Anomaly Detection &amp; QAPI Metrics&lt;br/&gt;• Water Room Fault Detection &amp; Monitoring&lt;br/&gt;• Staff Comms Quality &amp; Weekly Clinical KPIs" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="865" y="435" width="370" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_l3_bg" value="LAYER 3: PROCESSING — PATIENT RISK PROFILE &amp; ADAPTIVE AI / ML DECISION SUPPORT" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#091E1A;strokeColor=#10B981;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#34D399;" vertex="1" parent="1">
+          <mxGeometry x="40" y="605" width="1220" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_risk_profile" value="&lt;b&gt;🩺 Patient Risk Profile &amp; Medical CDSS&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#10B981'/&gt;• &lt;b&gt;ADE Mitigation:&lt;/b&gt; Conflicting meds &amp; prescription decision trees&lt;br/&gt;• &lt;b&gt;Time-Constrained Warnings:&lt;/b&gt; Immediate session config &amp; incidents&lt;br/&gt;• &lt;b&gt;Preventive Measures:&lt;/b&gt; Hyperkalemia, Hyponatremia, Acidosis, Anemia, Seizure&lt;br/&gt;• &lt;b&gt;Long-Range:&lt;/b&gt; Lab trend analysis &amp; admission complication risk" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="650" width="560" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_medgemma_box" value="&lt;b&gt;🧠 MedGemma &amp; Module Query System&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#FB923C'/&gt;• &lt;b&gt;Inputs:&lt;/b&gt; New Incident + Patient Data&lt;br/&gt;• &lt;b&gt;Query System:&lt;/b&gt; Used Model + Input Data Row&lt;br/&gt;• &lt;b&gt;Evolution:&lt;/b&gt; Add / Update Predictive Models" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="650" y="650" width="285" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_ml_cluster" value="&lt;b&gt;🤖 Expandable ML Module&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#FB923C'/&gt;• Dynamically Expands / Shrinks Over Time&lt;br/&gt;• &lt;b&gt;ML Model 1 .. ML Model 4&lt;/b&gt; (Parallel)&lt;br/&gt;• Outputs Unified &lt;b&gt;Prediction(s)&lt;/b&gt;&lt;br/&gt;• Feeds Preventive &amp; Predictive CDSS" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="955" y="650" width="280" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_l4_bg" value="LAYER 4: BASE INFRASTRUCTURE — CRUD CONTROLLERS, CLINICAL STORES, DATA LAKE &amp; DEVMLOPS" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#11112C;strokeColor=#818CF8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#A5B4FC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="895" width="1220" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_crud_box" value="&lt;b&gt;⚙️ Staff &amp; Patient CRUD&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#818CF8'/&gt;• &lt;b&gt;Patients CRUD&lt;/b&gt; (Core Registry)&lt;br/&gt;• &lt;b&gt;Doctors CRUD&lt;/b&gt; &amp; &lt;b&gt;Nurses CRUD&lt;/b&gt;&lt;br/&gt;• Collective Staff &amp; Unit Data&lt;br/&gt;• Unit Analysis Record (Quality Store)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="940" width="360" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_fhir_lake" value="&lt;b&gt;🗄️ Clinical Stores &amp; Medication Data Lake&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#818CF8'/&gt;• &lt;b&gt;Patients FHIR Record&lt;/b&gt; → Patient Store &amp; Med History&lt;br/&gt;• &lt;b&gt;Medication Pool / Data Lake&lt;/b&gt; → Collective Patient Records&lt;br/&gt;• &lt;b&gt;Patient Analysis Store&lt;/b&gt; (Longitudinal Analytics)&lt;br/&gt;• Real-Time Operational DB + Heavy Analytical DB" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="450" y="940" width="440" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_devmlops_box" value="&lt;b&gt;☁️ AI/ML DevMLOps &amp; Backups&lt;/b&gt;&lt;br/&gt;&lt;hr size='1' color='#FB923C'/&gt;• &lt;b&gt;AI/ML DevMLOps Infrastructure&lt;/b&gt;&lt;br/&gt;• Continuous Model Retraining (Time-Skip)&lt;br/&gt;• Heavy DB Automated Backups &amp; PITR&lt;br/&gt;• Cloud Services Center" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="915" y="940" width="320" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_e1" value="Auth &amp; Correlation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C084FC;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="l_sim_client_bus" target="l_sim_auth_mod">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_e2" value="Bi-Directional Sync" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34D399;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="l_sim_client_bus" target="l_sim_sync_mod">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_e3" value="Unit &amp; KPI Telemetry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FB923C;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="l_sim_client_bus" target="l_sim_qapi_mod">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_e4" value="Validated Session &amp; Patient Stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10B981;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="l_sim_sync_mod" target="l_sim_risk_profile">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_e5" value="Incidents &amp; Patient Data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FB923C;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="l_sim_sync_mod" target="l_sim_medgemma_box">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_e6" value="Query &amp; Model Selection" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FB923C;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="l_sim_medgemma_box" target="l_sim_ml_cluster">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_e7" value="CRUD Operations" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#818CF8;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="l_sim_auth_mod" target="l_sim_crud_box">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_e8" value="Read/Write FHIR &amp; Lake" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#818CF8;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;" edge="1" parent="1" source="l_sim_risk_profile" target="l_sim_fhir_lake">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_sim_e9" value="Retraining &amp; Model Updates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FB923C;strokeWidth=2;fontColor=#F8FAFC;labelBackgroundColor=#0F172A;fontSize=10;fontStyle=1;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="l_sim_devmlops_box" target="l_sim_ml_cluster">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab-bag" name="3. Component Bag + Hand-Drawing Canvas">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3400" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="ws_canvas_frame" value="✏️ MY CUSTOM DIAGRAM WORKSPACE (Drag or Duplicate blocks from the Component Bag on the right into this space)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#090D16;strokeColor=#38BDF8;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1300" height="1180" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_header" value="&lt;b style='font-size:16px;color:#FBBF24;'&gt;2. MODULAR COMPONENT, FEATURE &amp; SYNC PAYLOAD BAG (Drag &amp; Drop Kit)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11px;color:#CBD5E1;'&gt;Every block below is an independent, self-contained card. Copy (Ctrl+C / Ctrl+D) or drag any block to wire up custom DFDs, Client diagrams, or Architecture views without re-typing.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F172A;strokeColor=#FBBF24;fontColor=#F8FAFC;strokeWidth=2;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="40" width="1920" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_tray_a" value="📦 BAG A: SYNC &amp; DATA FLOW PAYLOADS (Drop between modules or on arrows so you never re-type what is synced)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#18181B;strokeColor=#FBBF24;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="120" width="1920" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_pay_doc_sync" value="&lt;b&gt;🔄 [Sync Payload] Doctor ↔ Sync Module&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Doctor → Sync:&lt;/b&gt; Prescriptions, UF/Dialysate Orders, Excuse Approvals, CDSS Validations&lt;br/&gt;• &lt;b&gt;Sync → Doctor:&lt;/b&gt; Live Session States, Critical Alerts, Lab Trends, Registry Updates" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="165" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_pay_nurse_sync" value="&lt;b&gt;🔄 [Sync Payload] Nurse Mobile ↔ Sync Module&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Nurse → Sync:&lt;/b&gt; Pre/Post Weight, BP (SBP/DBP/MAP), SpO2, Temp, eMAR Δt, Incidents&lt;br/&gt;• &lt;b&gt;Sync → Nurse:&lt;/b&gt; Assigned Patient Queue, Doctor Directives, Session Config, Warnings" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="165" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_pay_desk_db" value="&lt;b&gt;🔄 [Sync Payload] Desktop ↔ Heavy DB &amp; Cache&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Reads:&lt;/b&gt; Longitudinal History (140+ Sessions), FHIR Records, Medication Pool, Unit KPIs&lt;br/&gt;• &lt;b&gt;Writes:&lt;/b&gt; Master Care Plans, Schedule Overrides, Local Offline Cache Sync" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="2660" y="165" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_pay_ai_in" value="&lt;b&gt;📥 [Data Payload] Input Data Row → AI / MedGemma&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Input Vector:&lt;/b&gt; Patient Data + New Incident Flag + Active Vitals + Recent Labs&lt;br/&gt;• &lt;b&gt;Query Meta:&lt;/b&gt; Used Model ID, Time-Skip Window, Clinical Context Prompt" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="260" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_pay_ai_out" value="&lt;b&gt;📤 [Data Payload] CDSS / AI → Clinical Interfaces&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Outputs:&lt;/b&gt; Prediction(s), IDH Risk %, Top 3 TreeSHAP Drivers, ADE Conflict Alerts&lt;br/&gt;• &lt;b&gt;Actions:&lt;/b&gt; 1-Tap Corrective Suggestions (Reduce UF, Cool Dialysate, Saline Bolus)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="260" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_pay_archive" value="&lt;b&gt;💾 [Data Payload] Session End → Heavy DB &amp; Backup&lt;/b&gt;&lt;hr size='1' color='#FBBF24'/&gt;• &lt;b&gt;Validated Bundle:&lt;/b&gt; Full Session Flowsheet, eMAR Log, Resolved Incidents&lt;br/&gt;• &lt;b&gt;Targets:&lt;/b&gt; Patients FHIR Record, Patient Store, Med History, PITR Cold Backup" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F2937;strokeColor=#FBBF24;fontColor=#FEF3C7;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="2660" y="260" width="610" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_0" value="💊 Prescriptions &amp; ADE" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_1" value="🩺 Vitals (BP/SpO2/Temp)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1557" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_2" value="⚖️ Dry &amp; Arrival Weight" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1714" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_3" value="💉 eMAR &amp; Δt Time-Gap" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1871" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_4" value="📋 Session Config (Qb/Qd/UF)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2028" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_5" value="🚨 Incident &amp; Complication" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2185" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_6" value="🧬 Patient FHIR Record" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2342" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_7" value="🧪 Lab Panel &amp; Electrolytes" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2499" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_8" value="🤖 ML Prediction(s)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2656" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_9" value="🧠 MedGemma Prompt/Plan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2813" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_10" value="💧 Water Room &amp; QAPI" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2970" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_chip_11" value="🔐 Auth Token &amp; RBAC" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#27272A;strokeColor=#FBBF24;fontColor=#FDE68A;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3127" y="360" width="148" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_tray_b" value="🖥️ BAG B: PRESENTATION CLIENTS &amp; ROLE RESPONSIBILITIES (Web, Mobile, Desktop, Nurse &amp; Doctor Modules)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#0B132B;strokeColor=#38BDF8;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="430" width="1920" height="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_web_root" value="&lt;b&gt;🌐 Web Client&lt;/b&gt;&lt;br/&gt;(Presentation Module)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="475" width="280" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_web_comms" value="&lt;b&gt;Patient / Nurse / Doctor Comms&lt;/b&gt;&lt;br/&gt;Mainly for inter-role communication" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="535" width="280" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_web_doc_mon" value="&lt;b&gt;Doctor Comms &amp; Remote Monitoring&lt;/b&gt;&lt;br/&gt;Crucial for remote patient record review" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="590" width="280" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_web_cloud" value="&lt;b&gt;Cloud Services Center&lt;/b&gt;&lt;br/&gt;Web-hosted cloud management hub" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="645" width="135" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_web_backup" value="&lt;b&gt;Heavy DB Backups&lt;/b&gt;&lt;br/&gt;Backup management" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1545" y="645" width="135" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_web_vuln" value="⚠️ &lt;b&gt;Highly Vulnerable&lt;/b&gt; (Requires Attack Surface Control)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#450A0A;strokeColor=#F87171;fontColor=#FCA5A5;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="700" width="280" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mob_root" value="&lt;b&gt;📱 Mobile Client&lt;/b&gt;&lt;br/&gt;(Bedside Handheld Module)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1705" y="475" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mob_gather" value="&lt;b&gt;Data Gathering&lt;/b&gt;&lt;br/&gt;• Short-Term (Hourly session vitals)&lt;br/&gt;• Long-Term (Cross-session tracking)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1705" y="535" width="300" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mob_online" value="&lt;b&gt;Online / Offline Capabilities&lt;/b&gt;&lt;br/&gt;• Data Saving (Local SQLite)&lt;br/&gt;• Session State Persistence" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1705" y="600" width="300" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mob_risk" value="&lt;b&gt;Per-Session Risk Profiles&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1705" y="665" width="145" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mob_ncdss" value="&lt;b&gt;Nurse Decision Support&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1860" y="665" width="145" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mob_comm" value="&lt;b&gt;Mainly for Bedside Communication&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#7DD3FC;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1705" y="710" width="300" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_desk_root" value="&lt;b&gt;🖥️ Desktop Client&lt;/b&gt;&lt;br/&gt;(Workstation Module)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="475" width="320" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_desk_dash" value="&lt;b&gt;Main Dashboards&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;Session State&lt;/b&gt; (Live ward tracking)&lt;br/&gt;• &lt;b&gt;Patient Risk Profile&lt;/b&gt; (Per-Session &amp; Per-History)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="535" width="320" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_desk_act" value="&lt;b&gt;Main Action &amp; Analysis Center&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;Session Action Center&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;Patient Action Center&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0F293A;strokeColor=#38BDF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="605" width="320" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_desk_hdb" value="&lt;b&gt;Access to Main Heavy DB&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="670" width="155" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_desk_off" value="&lt;b&gt;May Be Offline&lt;/b&gt; (Local cache)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2195" y="670" width="155" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_n_resp_root" value="&lt;b&gt;👩‍⚕️ Nurses Decision Support System&lt;/b&gt;&lt;br/&gt;(Nurse Responsibilities Group)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="475" width="420" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_n_resp_1" value="&lt;b&gt;Time-Constrained Warnings&lt;/b&gt;&lt;br/&gt;Immediate bedside alerts &amp; eMAR timers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="535" width="205" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_n_resp_2" value="&lt;b&gt;Early Symptom-Based Intervention&lt;/b&gt;&lt;br/&gt;Rapid bedside protocol execution" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2590" y="535" width="205" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_n_resp_3" value="&lt;b&gt;Predictive Risk Analysis&lt;/b&gt;&lt;br/&gt;Session collapse &amp; trend warnings" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="605" width="205" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_n_resp_4" value="&lt;b&gt;Machine Config Optimization&lt;/b&gt;&lt;br/&gt;Dialysate temp, UF rate &amp; flow tuning" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2590" y="605" width="205" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_d_resp_root" value="&lt;b&gt;👨‍⚕️ Doctor Responsibilities (For Doctor)&lt;/b&gt;&lt;br/&gt;(Long-Term &amp; Medical Decision Support)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2820" y="475" width="460" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_d_resp_reg" value="&lt;b&gt;Patient Registry&lt;/b&gt;&lt;br/&gt;Onboarding &amp; master chart" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2820" y="535" width="145" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_d_resp_lt" value="&lt;b&gt;Long-Term CDSS&lt;/b&gt;&lt;br/&gt;ADE + Decision Validation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2975" y="535" width="150" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_d_resp_val" value="&lt;b&gt;Decision Validation&lt;/b&gt;&lt;br/&gt;Physician sign-off / override" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3135" y="535" width="145" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_d_resp_elec" value="&lt;b&gt;Electrolyte &amp; Acidosis Control&lt;/b&gt;&lt;br/&gt;Hyperkalemia, Hyponatremia, Hypermagnesemia, Hypercalcemia, Metabolic Acidosis" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2820" y="600" width="225" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_d_resp_adm" value="&lt;b&gt;Dialysis Complications → Admission&lt;/b&gt;&lt;br/&gt;Long-range hospitalization risk" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3055" y="600" width="225" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_d_resp_chr" value="&lt;b&gt;Chronic Disease Management&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2820" y="675" width="225" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_d_resp_ane" value="&lt;b&gt;Anemia Control&lt;/b&gt; (Hb / EPO / Iron)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#172554;strokeColor=#60A5FA;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3055" y="675" width="225" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_tray_c" value="🔐 BAG C: AUTHENTICATION, SECURITY, SYNCING &amp; UNIT QUALITY MONITORING MODULES" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#131129;strokeColor=#C084FC;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="770" width="945" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_sec_ins" value="&lt;b&gt;🛡️ Security Insurance Root&lt;/b&gt;&lt;br/&gt;Master Security &amp; Validation Gate" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="815" width="280" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_sec_auth" value="&lt;b&gt;Authorization &amp; Authentication Control&lt;/b&gt;&lt;br/&gt;RBAC Chain: &lt;b&gt;Admins → Doctors → Nurses → Patients&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="875" width="280" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_sec_deid" value="&lt;b&gt;De-Identification Module&lt;/b&gt;&lt;br/&gt;Anonymizes patient PII for analytics/ML" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="935" width="280" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_sec_atk" value="&lt;b&gt;Attack Surface Control&lt;/b&gt;&lt;br/&gt;Perimeter protection for Web/Cloud" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="990" width="280" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_sec_int" value="&lt;b&gt;✅ Medical Data Integrity Validator&lt;/b&gt;&lt;br/&gt;&lt;i&gt;&quot;Does this data correlate to this particular patient?&quot;&lt;/i&gt;&lt;br/&gt;Prevents wrong-patient record injection" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="815" width="290" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_sync_hub" value="&lt;b&gt;🔄 Bi-Directional Sync &amp; Outbox Module&lt;/b&gt;&lt;br/&gt;• Local SQLite WAL ↔ Cloud Firestore&lt;br/&gt;• Session State Persistence &amp; Delta Sync&lt;br/&gt;• Offline Queue &amp; Conflict Resolution" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="900" width="290" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_roles_strip" value="&lt;b&gt;RBAC Chips:&lt;/b&gt; [Admin] [Doctor] [Nurse] [Patient]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#2E1065;strokeColor=#C084FC;fontColor=#E9D5FF;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="995" width="290" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_qapi_root" value="&lt;b&gt;📊 Per-Unit Anomaly Detection&lt;/b&gt;&lt;br/&gt;(Unit Quality Score &amp; Monitoring Root)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2010" y="815" width="295" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_qapi_water" value="&lt;b&gt;💧 Water Room Fault Detection&lt;/b&gt;&lt;br/&gt;RO conductivity, pressure &amp; endotoxin monitoring" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2010" y="875" width="295" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_qapi_met" value="&lt;b&gt;📈 QAPI Metrics Engine&lt;/b&gt;&lt;br/&gt;Quality Assurance &amp; Performance Improvement" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2010" y="933" width="295" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_qapi_comm" value="&lt;b&gt;💬 Staff Comms Quality → Weekly KPIs&lt;/b&gt;&lt;br/&gt;Tracks handoff latency &amp; weekly clinical KPIs" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2010" y="988" width="295" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_tray_d" value="🩺 BAG D: PATIENT RISK PROFILE &amp; MEDICAL DECISION SUPPORT MODULES" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#091E1A;strokeColor=#10B981;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="2355" y="770" width="945" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_core" value="&lt;b&gt;⚕️ Medical Decision Support System (MDSS)&lt;/b&gt;&lt;br/&gt;Core Clinical Rules &amp; Prescription Support Router" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="815" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_ade" value="&lt;b&gt;💊 Adverse Drug Events (ADE) Mitigation&lt;/b&gt;&lt;br/&gt;Detects conflicting medications &amp; nephrotoxic pairs" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="875" width="300" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_tree" value="&lt;b&gt;🌳 Prescription &amp; Algorithmic Warnings&lt;/b&gt;&lt;br/&gt;Decision-tree viable clinical rule engine" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="933" width="300" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_psup" value="&lt;b&gt;📝 Prescription Support Module&lt;/b&gt;&lt;br/&gt;Dosing &amp; dialyzer clearance guidance" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="988" width="300" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_time" value="&lt;b&gt;⏱️ Time-Constrained Warnings&lt;/b&gt;&lt;br/&gt;Real-time bedside threshold triggers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2690" y="815" width="285" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_imm" value="&lt;b&gt;⚡ Immediate Session Config&lt;/b&gt;&lt;br/&gt;Dynamic UF, Qb, Qd &amp; dialysate temp tuning" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2690" y="875" width="285" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_inc" value="&lt;b&gt;🚨 Incident Management&lt;/b&gt;&lt;br/&gt;1-tap complication logging &amp; bolus/cooling actions" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2690" y="933" width="285" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_lab" value="&lt;b&gt;🔬 Lab Results Trend Analysis&lt;/b&gt;&lt;br/&gt;Longitudinal biomarker drift detection (High Compute)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2690" y="988" width="285" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_chr" value="&lt;b&gt;📅 Chronic Disease Management (Long-Range)&lt;/b&gt;&lt;br/&gt;Longitudinal progression &amp; comorbidity tracking" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2990" y="815" width="290" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_comp" value="&lt;b&gt;🏥 Dialysis Complications → Admission&lt;/b&gt;&lt;br/&gt;Long-range hospitalization risk predictor" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2990" y="875" width="290" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_mdss_prev" value="&lt;b&gt;🛡️ Preventive Measures &amp; Active Mitigation&lt;/b&gt;&lt;br/&gt;Hyperkalemia, Hyponatremia, Hypermagnesemia, Hypercalcemia, Metabolic Acidosis, Anemia, Seizure" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#0D3B2E;strokeColor=#10B981;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="2990" y="933" width="290" height="103" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_tray_e" value="🧠 BAG E: ADAPTIVE PREVENTIVE &amp; PREDICTIVE AI (MedGemma, Query System &amp; Expandable ML)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#271206;strokeColor=#FB923C;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="1070" width="945" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_in_inc" value="&lt;b&gt;📥 Input: New Incident&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="1115" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_in_pat" value="&lt;b&gt;📥 Input: Patient Data&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1550" y="1115" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_medgemma" value="&lt;b&gt;🧠 MedGemma Engine&lt;/b&gt;&lt;br/&gt;Clinical LLM Orchestrator &amp; Medical Reasoner" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="1165" width="290" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_add_mod" value="&lt;b&gt;➕ Add / Update Predictive or Preventive Model&lt;/b&gt;&lt;br/&gt;Dynamic model lifecycle controller" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="1230" width="290" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_pred_out" value="&lt;b&gt;🎯 Prediction(s) Output&lt;/b&gt;&lt;br/&gt;Unified risk scores &amp; preventive alerts" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="1282" width="290" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_qsys" value="&lt;b&gt;🔍 Module Query System&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;Used Model&lt;/b&gt; (Active model selector)&lt;br/&gt;• &lt;b&gt;Input Data Row&lt;/b&gt; (Feature vector)&lt;br/&gt;• &lt;b&gt;Input Formatter&lt;/b&gt; (Normalized tensor)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1705" y="1115" width="280" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_ml_cont" value="&lt;b&gt;📦 Machine Learning Module Container&lt;/b&gt;&lt;br/&gt;&lt;i&gt;(Can expand or shrink over time)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1705" y="1230" width="280" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_m1" value="&lt;b&gt;🤖 ML Model 1&lt;/b&gt;&lt;br/&gt;(IDH Collapse / SHAP)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2000" y="1115" width="145" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_m2" value="&lt;b&gt;🤖 ML Model 2&lt;/b&gt;&lt;br/&gt;(Lab Trend Anomaly)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2160" y="1115" width="145" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_m3" value="&lt;b&gt;🤖 ML Model 3&lt;/b&gt;&lt;br/&gt;(Admission Risk)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2000" y="1225" width="145" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_ai_m4" value="&lt;b&gt;🤖 ML Model 4&lt;/b&gt;&lt;br/&gt;(Anemia / ESA Dosing)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2160" y="1225" width="145" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_tray_f" value="🗄️ BAG F: BASE INFRASTRUCTURE, CRUD CONTROLLERS, CLINICAL STORES, DATA LAKE &amp; DEVMLOPS" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#11112C;strokeColor=#818CF8;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=12;fontSize=15;fontStyle=1;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="2355" y="1070" width="945" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_inf_root" value="&lt;b&gt;🏗️ Main Infrastructure&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="1115" width="200" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_crud_pat" value="&lt;b&gt;Patients CRUD&lt;/b&gt; (Real-Time)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="1165" width="200" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_crud_doc" value="&lt;b&gt;Doctors CRUD&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="1208" width="95" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_crud_nur" value="&lt;b&gt;Nurses CRUD&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2480" y="1208" width="95" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_st_staff" value="&lt;b&gt;Collective Staff &amp; Unit Data&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="1252" width="200" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_st_uana" value="&lt;b&gt;Unit Analysis Record&lt;/b&gt; (Quality Store)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2375" y="1292" width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_st_fhir" value="&lt;b&gt;🧬 Patients FHIR Record&lt;/b&gt;&lt;br/&gt;Standardized clinical record" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2590" y="1115" width="220" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_st_pstore" value="&lt;b&gt;🗄️ Patient Store&lt;/b&gt;&lt;br/&gt;Operational patient DB" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2590" y="1173" width="220" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_st_mhist" value="&lt;b&gt;💊 Patient Medication History&lt;/b&gt;&lt;br/&gt;Per-patient longitudinal eMAR" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2590" y="1228" width="220" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_st_sqlite" value="&lt;b&gt;📱 Local SQLite Edge DB&lt;/b&gt;&lt;br/&gt;Offline-first bedside store" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2590" y="1282" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_st_mpool" value="&lt;b&gt;🌊 Patients Medication Pool / Data Lake&lt;/b&gt;&lt;br/&gt;Multi-patient drug &amp; interaction lake" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2825" y="1115" width="235" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_st_coll" value="&lt;b&gt;📚 Collective Patient Records&lt;/b&gt;&lt;br/&gt;Population-wide clinical warehouse" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2825" y="1173" width="235" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_st_pana" value="&lt;b&gt;📊 Patient Analysis Store&lt;/b&gt;&lt;br/&gt;Processed analytical feature store" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2825" y="1228" width="235" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_st_fstore" value="&lt;b&gt;🔥 Cloud Firestore (Real-Time)&lt;/b&gt;&lt;br/&gt;Live ward &amp; directive sync store" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#064E3B;strokeColor=#34D399;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2825" y="1282" width="235" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_inf_mlops" value="&lt;b&gt;🚀 AI/ML DevMLOps Infrastructure&lt;/b&gt;&lt;br/&gt;&lt;i&gt;(Time-Skip Batch Compute)&lt;/i&gt;&lt;br/&gt;Retraining, registry &amp; drift monitor" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#431407;strokeColor=#FB923C;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3075" y="1115" width="205" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_inf_bkp" value="&lt;b&gt;💾 Heavy DB Backup &amp; PITR&lt;/b&gt;&lt;br/&gt;Encrypted snapshots &amp; cold buckets" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#F8FAFC;strokeWidth=2;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3075" y="1205" width="205" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_leg_hi" value="🔴 &lt;b&gt;High Compute • Not Real-Time&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#431407;strokeColor=#FB923C;fontColor=#FDBA74;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3075" y="1265" width="205" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_bag_leg_lo" value="🟢 &lt;b&gt;Low Compute • Real-Time&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#064E3B;strokeColor=#34D399;fontColor=#6EE7B7;strokeWidth=1.5;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="3075" y="1298" width="205" height="26" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

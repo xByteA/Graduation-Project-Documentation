@@ -1,0 +1,183 @@
+<mxfile host="app.diagrams.net" modified="2026-11-10T13:35:00.000Z" agent="NephroEdge Architecture Engine" version="24.7.8" type="device">
+  <diagram id="nephroedge-backend-class-schema" name="NephroEdge Backend Schema &amp; Class Diagram">
+    <mxGraphModel dx="2200" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITLE BANNER -->
+        <mxCell id="title_banner" value="NEPHROEDGE .NET 9 MODULAR MONOLITH — BACKEND CLASS &amp; 3NF SCHEMA DIAGRAM (SOURCE OF TRUTH)&#xa;Strict Dependency Rule: Middleware_Unit ──► Services_Unit (Scoped) ──► Persistence_Unit (Scoped Repos + Stateless Driver Factories)&#xa;Amendment XI: Zero Singletons on Services/Repos/AI Scaling Modules | Amendment XIII: 100% Tested in Tests_Unit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#38BDF8;fontColor=#F8FAFC;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2320" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================================= -->
+        <!-- SWIMLANE 1: MIDDLEWARE_UNIT -->
+        <!-- ========================================================================= -->
+        <mxCell id="pkg_middleware" value="1. Middleware_Unit (Cross-Cutting Pipeline &amp; Envelopes — Scoped Lifetime)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#1E1B4B;strokeColor=#818CF8;fontColor=#E0E7FF;fontSize=13;fontStyle=1;startSize=30;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="540" height="520" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_req_ctx" value="&lt;b&gt;&amp;lt;&amp;lt;record&amp;gt;&amp;gt; RequestContext&lt;/b&gt;&#xa;──────────────────────────────&#xa;+ CorrelationId : string&#xa;+ StaffId : string?&#xa;+ StaffRole : string?&#xa;+ AuthToken : string?&#xa;+ DeviceId : string&#xa;+ TimestampUtc : DateTimeOffset" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#312E81;strokeColor=#A5B4FC;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_middleware">
+          <mxGeometry x="20" y="45" width="240" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_op_res" value="&lt;b&gt;&amp;lt;&amp;lt;record&amp;gt;&amp;gt; OperationResult&amp;lt;T&amp;gt;&lt;/b&gt;&#xa;──────────────────────────────&#xa;+ IsSuccess : bool&#xa;+ Data : T?&#xa;+ ErrorCode : string?&#xa;+ ErrorMessage : string?&#xa;──────────────────────────────&#xa;+ Success(data: T) : OperationResult&amp;lt;T&amp;gt;&#xa;+ Failure(code, msg) : OperationResult&amp;lt;T&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#312E81;strokeColor=#A5B4FC;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_middleware">
+          <mxGeometry x="275" y="45" width="245" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_mw_ifaces" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; IMiddlewareComponent&lt;/b&gt;&#xa;+ ExecuteAsync&amp;lt;TReq, TRes&amp;gt;(ctx, req, next)&#xa;──────────────────────────────&#xa;&lt;b&gt;IAuthenticationMiddleware&lt;/b&gt; [Post-Prototype]&#xa;&lt;b&gt;IRbacAuthorizationMiddleware&lt;/b&gt; [Post-Prototype]&#xa;&lt;b&gt;IPhysiologicalValidationMiddleware&lt;/b&gt; [Active]&#xa;&lt;b&gt;IAuditAndTelemetryMiddleware&lt;/b&gt; [Active]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#312E81;strokeColor=#A5B4FC;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_middleware">
+          <mxGeometry x="20" y="210" width="500" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_pipeline_facade" value="&lt;b&gt;ClinicalPipelineFacade [Scoped]&lt;/b&gt;&#xa;──────────────────────────────&#xa;- _authN : IAuthenticationMiddleware&#xa;- _authZ : IRbacAuthorizationMiddleware&#xa;- _validation : IPhysiologicalValidationMiddleware&#xa;- _audit : IAuditAndTelemetryMiddleware&#xa;──────────────────────────────&#xa;+ ExecutePipelineAsync&amp;lt;TReq, TRes&amp;gt;(ctx, req, handler)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#3730A3;strokeColor=#C7D2FE;fontColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_middleware">
+          <mxGeometry x="20" y="365" width="500" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================================= -->
+        <!-- SWIMLANE 2: SERVICES_UNIT -->
+        <!-- ========================================================================= -->
+        <mxCell id="pkg_services" value="2. Services_Unit (Domain Orchestration &amp; Scaling Contracts — STRICTLY SCOPED/TRANSIENT, ZERO SINGLETONS)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#064E3B;strokeColor=#34D399;fontColor=#D1FAE5;fontSize=13;fontStyle=1;startSize=30;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="610" y="110" width="760" height="520" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_core_services" value="&lt;b&gt;Core Clinical Shift Services [Scoped]&lt;/b&gt;&#xa;────────────────────────────────────────&#xa;&lt;b&gt;ISessionService / SessionService&lt;/b&gt;&#xa;  + OpenSessionAsync(patientId, prescriptionId, ...)&#xa;  + AppendTelemetryAsync(sessionId, reading)&#xa;  + CloseSessionAsync(sessionId, postWeightKg, ...)&#xa;  + GetActiveShiftBoardAsync(limit)&#xa;&lt;b&gt;IIncidentService / IncidentService&lt;/b&gt;&#xa;  + ReportIncidentAsync(sessionId, type, severity, ...)&#xa;&lt;b&gt;ILabService / LabService&lt;/b&gt;&#xa;  + RecordLabResultAsync(patientId, loincCode, val)&#xa;  + GetCrossPeriodTrendsAsync(patientId)&#xa;&lt;b&gt;IMedicationService / MedicationService&lt;/b&gt;&#xa;  + AdministerMedicationAsync(sessionId, rxNorm, ...)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#065F46;strokeColor=#6EE7B7;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_services">
+          <mxGeometry x="20" y="45" width="355" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_ai_scaling_services" value="&lt;b&gt;Scaling &amp; Heavy AI Contracts [Transient/Scoped]&lt;/b&gt;&#xa;&lt;i&gt;(Amendment XI: NEVER Singleton!)&lt;/i&gt;&#xa;────────────────────────────────────────&#xa;&lt;b&gt;IAiCdssService / AiCdssService&lt;/b&gt;&#xa;  + PredictIntradialyticRiskAsync(sessionId) [Mod 1]&#xa;  + EvaluatePrescriptionAdeAsync(patientId, rx) [Mod 2]&#xa;  + OptimizeSessionConfigAsync(patientId, ...) [Mod 3]&#xa;&lt;b&gt;ISyncOrchestrationService / SyncOrchestrationService&lt;/b&gt;&#xa;  + EnqueueMutationAsync(aggregateType, id, op, json)&#xa;  + ProcessPendingOutboxAsync(batchSize)&#xa;&lt;b&gt;IValidatorAdminService / ValidatorAdminService&lt;/b&gt;&#xa;  + RecordPhysicianOverrideAsync(inferenceId, ...)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#047857;strokeColor=#A7F3D0;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_services">
+          <mxGeometry x="390" y="45" width="350" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_troubleshooter_svc" value="&lt;b&gt;MendeleyTroubleshooterService [Scoped — Active Prototype Engine]&lt;/b&gt;&#xa;────────────────────────────────────────────────────────────────────────────────&#xa;- _persistence : PersistenceFacade&#xa;- _mendeleyRepo : MendeleyDatasetRepository&#xa;────────────────────────────────────────────────────────────────────────────────&#xa;+ SeedRealMendeleyShiftAsync(zipPath, maxRows, activeShiftCount) : MendeleySeedReport&#xa;+ EvaluateLocalControllerIdhGuardrail(preSbp, currentSbp) : LocalIdhCheckResult&#xa;+ GetSystemDiagnosticsAsync() : SystemTroubleshooterStatus" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#5EEAD4;fontColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_services">
+          <mxGeometry x="20" y="310" width="720" height="125" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_deferred_services" value="&lt;b&gt;Deferred Post-Prototype Services (Tracked in OUT_OF_SCOPE_BACKLOG.md)&lt;/b&gt;&#xa;+ IIdentityService / IdentityService (AuthenticateStaffAsync)&#xa;+ IPatientService / PatientService (RegisterPatientAsync, UpdateDryWeightAsync)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#115E59;strokeColor=#99F6E4;fontColor=#E2E8F0;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;dashed=1;" vertex="1" parent="pkg_services">
+          <mxGeometry x="20" y="445" width="720" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================================= -->
+        <!-- SWIMLANE 3: PERSISTENCE_UNIT — DRIVERS & REPOSITORIES -->
+        <!-- ========================================================================= -->
+        <mxCell id="pkg_persistence_repos" value="3. Persistence_Unit — Drivers (Stateless Factory Singletons) &amp; Atomic Repositories (Scoped)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#38BDF8;fontColor=#E0F2FE;fontSize=13;fontStyle=1;startSize=30;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="110" width="960" height="520" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_drivers" value="&lt;b&gt;Drivers [Stateless Infrastructure Factories]&lt;/b&gt;&#xa;──────────────────────────────────────────&#xa;&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; IDbConnectionFactory&lt;/b&gt;&#xa;  + ProviderName : string&#xa;  + CreateOpenConnectionAsync() : Task&amp;lt;DbConnection&amp;gt;&#xa;  + InitializeSchemaAsync() : Task&#xa;──────────────────────────────&#xa;&lt;b&gt;SqliteLocalDbDriver&lt;/b&gt; (WAL, ForeignKeys=True)&#xa;&lt;b&gt;PostgresServerDriver&lt;/b&gt; (Central Heavy DB)&#xa;&lt;b&gt;LiteDbNoSqlDriver&lt;/b&gt; (INoSqlDatabaseFactory)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#7DD3FC;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_persistence_repos">
+          <mxGeometry x="20" y="45" width="380" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_persistence_facade" value="&lt;b&gt;PersistenceFacade [Scoped Unit-of-Work Gateway]&lt;/b&gt;&#xa;──────────────────────────────────────────────────────&#xa;+ SqlDriver : IDbConnectionFactory&#xa;+ NoSqlDriver : INoSqlDatabaseFactory&#xa;+ Catalogs : CatalogRepository&#xa;+ Patients : PatientRepository&#xa;+ DryWeights : DryWeightHistoryRepository&#xa;+ VascularAccess : VascularAccessRepository&#xa;+ Sessions : SessionRepository&#xa;+ Incidents : IncidentRepository&#xa;+ Labs : LabRepository&#xa;+ Medications : MedicationRepository&#xa;+ SyncAndAudit : SyncAndAuditRepository&#xa;+ AiNoSql : AiNoSqlRepository&#xa;+ MendeleySeeder : MendeleyDatasetRepository&#xa;──────────────────────────────────────────────────────&#xa;+ InitializeAllSchemasAsync() : Task" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0369A1;strokeColor=#BAE6FD;fontColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_persistence_repos">
+          <mxGeometry x="420" y="45" width="520" height="285" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_atomic_repos" value="&lt;b&gt;11 Atomic Repositories [Scoped — Parameterized Dapper SQL + LiteDB]&lt;/b&gt;&#xa;────────────────────────────────────────────────────────────────────────────────────────────────────────────────&#xa;• &lt;b&gt;CatalogRepository&lt;/b&gt;: GetRenalEtiologiesAsync(), GetLoincLabsAsync(), GetRxNormMedicationsAsync(), GetSnomedSymptomsAsync()&#xa;• &lt;b&gt;PatientRepository&lt;/b&gt;: CreateAsync(), GetByIdAsync(), GetClinicalStateViewAsync()&#xa;• &lt;b&gt;DryWeightHistoryRepository&lt;/b&gt;: AppendAsync() [Triggers SCD-2 auto-close], GetHistoryAsync(), GetActiveAsync()&#xa;• &lt;b&gt;VascularAccessRepository&lt;/b&gt;: AppendAsync() [Triggers SCD-2 auto-close], GetActiveAsync()&#xa;• &lt;b&gt;SessionRepository&lt;/b&gt;: CreatePrescriptionAsync(), CreateSessionAsync(), AddPreSymptomAsync(), AppendTelemetryAsync(), CompleteSessionAsync(), GetActiveShiftBoardAsync()&#xa;• &lt;b&gt;IncidentRepository&lt;/b&gt;: CreateIncidentAsync(), AddIncidentSymptomAsync(), AddInterventionAsync(), GetBySessionAsync()&#xa;• &lt;b&gt;LabRepository&lt;/b&gt;: InsertAsync(), GetCrossPeriodComparisonAsync()&#xa;• &lt;b&gt;MedicationRepository&lt;/b&gt;: RecordAdministrationAsync(), GetBySessionAsync()&#xa;• &lt;b&gt;SyncAndAuditRepository&lt;/b&gt;: EnqueueSyncItemAsync(), GetPendingSyncItemsAsync(), MarkSyncedAsync(), InsertValidatorAuditAsync()&#xa;• &lt;b&gt;AiNoSqlRepository&lt;/b&gt;: UpsertModelAsync(), GetActiveModelsAsync(), UpsertMedicationPoolAsync(), InsertInferenceAsync(), InsertFeatureSnapshotAsync()&#xa;• &lt;b&gt;MendeleyDatasetRepository&lt;/b&gt;: SeedFromMendeleyZipAsync(zipPath, maxSessions, activeShiftCount) [Streams 12,469 real clinical HD sessions]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#38BDF8;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=10.5;fontFamily=Courier New;" vertex="1" parent="pkg_persistence_repos">
+          <mxGeometry x="20" y="340" width="920" height="165" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================================= -->
+        <!-- SWIMLANE 4: 3NF RELATIONAL SCHEMA & ENTITIES (SQLITE WAL / POSTGRESQL) -->
+        <!-- ========================================================================= -->
+        <mxCell id="pkg_3nf_schema" value="4. Persistence_Unit.Entities — 3NF / BCNF Relational Schema (18 Tables + 3 Views + SCD Type-2 Triggers)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#F59E0B;fontColor=#FEF3C7;fontSize=13;fontStyle=1;startSize=30;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="660" width="1740" height="1080" as="geometry" />
+        </mxCell>
+
+        <!-- CATALOG TABLES (4) -->
+        <mxCell id="tbl_catalogs" value="&lt;b&gt;Accredited Medical Catalogs (01_Catalogs_3NF.sql)&lt;/b&gt;&#xa;───────────────────────────────────────────────────&#xa;&lt;b&gt;RenalEtiologyCatalogRecord&lt;/b&gt;&#xa;  [PK] Icd10Code : string (N18.6, E11.22, I12.0...)&#xa;  + ClinicalName, Description : string&#xa;───────────────────────────────────────────────────&#xa;&lt;b&gt;SnomedSymptomCatalogRecord&lt;/b&gt;&#xa;  [PK] SnomedCode : string (45007003 Hypotension...)&#xa;  + SymptomName, Category : string&#xa;───────────────────────────────────────────────────&#xa;&lt;b&gt;LoincLabCatalogRecord&lt;/b&gt;&#xa;  [PK] LoincCode : string (2823-3 K+, 718-7 Hb...)&#xa;  +AnalyteName, CanonicalUnit : string&#xa;  + CriticalLow, NormalLow, NormalHigh, CriticalHigh : double&#xa;───────────────────────────────────────────────────&#xa;&lt;b&gt;RxNormMedicationCatalogRecord&lt;/b&gt;&#xa;  [PK] RxNormCode : string (10582 Epoetin, 5224 Heparin)&#xa;  + GenericName, DrugClass, DefaultRoute, DefaultUnit : string&#xa;  + IsNephrotoxic : long (0|1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#FBBF24;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="20" y="45" width="410" height="310" as="geometry" />
+        </mxCell>
+
+        <!-- STAFF & PATIENTS -->
+        <mxCell id="tbl_staff" value="&lt;b&gt;StaffMemberRecord (StaffMembers)&lt;/b&gt;&#xa;───────────────────────────────────────────&#xa;[PK] StaffId : string&#xa;[UQ] EmployeeCode : string&#xa;+ FirstName, LastName : string&#xa;+ StaffRole : DOCTOR|NURSE|ADMIN|VALIDATOR&#xa;+ Specialty : string?&#xa;+ PasswordHash : string&#xa;+ IsActive : long (0|1)&#xa;+ CreatedAtUtc : string" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#38BDF8;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="455" y="45" width="360" height="175" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tbl_patient" value="&lt;b&gt;PatientRecord (Patients — 3NF Atomic)&lt;/b&gt;&#xa;───────────────────────────────────────────&#xa;[PK] PatientId : string&#xa;[UQ] MedicalRecordNumber : string&#xa;+ NationalIdHash : string?&#xa;+ FirstName, MiddleName?, LastName : string&#xa;+ DateOfBirth : string (ISO-8601, no stale Age!)&#xa;+ BiologicalSex : 'M' | 'F'&#xa;+ ABOBloodGroup : 'A'|'B'|'AB'|'O'&#xa;+ RhFactor : 'POS'|'NEG'&#xa;+ HeightCm : double (50..250)&#xa;[FK] PrimaryEtiologyIcd10 : string&#xa;+ DialysisVintageStartDate : string&#xa;+ ResidualRenalOutputMlDay : double&#xa;+ HBsAgStatus, AntiHCVStatus, HIVStatus : POS|NEG|UNK&#xa;+ RequiresIsolationRoom : long (0|1)&#xa;+ CreatedAtUtc : string" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#38BDF8;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="455" y="235" width="360" height="305" as="geometry" />
+        </mxCell>
+
+        <!-- SCD TYPE-2 HISTORY TABLES -->
+        <mxCell id="tbl_scd_dryweight" value="&lt;b&gt;PatientDryWeightHistoryRecord (SCD Type-2)&lt;/b&gt;&#xa;&lt;i&gt;Trigger: trg_ClosePreviousDryWeightOnInsert&lt;/i&gt;&#xa;───────────────────────────────────────────────&#xa;[PK] DryWeightHistoryId : string&#xa;[FK] PatientId : string&#xa;+ TargetDryWeightKg : double (15.0..250.0)&#xa;[FK] OrderedByStaffId : string&#xa;+ EffectiveFromUtc : string&#xa;+ EffectiveToUtc : string? (NULL = Active)&#xa;+ ClinicalReason : string?" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#A855F7;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="845" y="45" width="380" height="175" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tbl_scd_access" value="&lt;b&gt;PatientVascularAccessHistoryRecord (SCD Type-2)&lt;/b&gt;&#xa;&lt;i&gt;Trigger: trg_ClosePreviousAccessOnInsert&lt;/i&gt;&#xa;───────────────────────────────────────────────&#xa;[PK] AccessHistoryId : string&#xa;[FK] PatientId : string&#xa;+ AccessType : AVF | AVG | CVC_TUNNELED | CVC_TEMP&#xa;+ AnatomicalSite : string&#xa;+ InsertionDate : string&#xa;+ EffectiveFromUtc : string&#xa;+ EffectiveToUtc : string? (NULL = Active)&#xa;+ IsActive : long (0|1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#A855F7;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="845" y="235" width="380" height="185" as="geometry" />
+        </mxCell>
+
+        <!-- PRESCRIPTION & SESSION -->
+        <mxCell id="tbl_prescription" value="&lt;b&gt;DialysisPrescriptionRecord (DialysisPrescriptions)&lt;/b&gt;&#xa;───────────────────────────────────────────────────&#xa;[PK] PrescriptionId : string&#xa;[FK] PatientId : string&#xa;[FK] PrescribingDoctorId : string&#xa;+ PrescribedDurationMinutes : long (60..480)&#xa;+ TargetBloodFlowQbMlMin : double (100..600)&#xa;+ TargetDialysateFlowQdMlMin : double (300..1000)&#xa;+ DialysateTemperatureCelsius : double (35.0..37.5)&#xa;+ DialysateCalciumMeqL, DialysatePotassiumMeqL : double&#xa;+ DialysateSodiumMeqL, DialysateBicarbonateMeqL : double&#xa;+DialyzerMembraneType : string (Mendeley D_Dializador)&#xa;[FK] AnticoagulantRxNormCode : string?&#xa;+ AnticoagulantBolusUnits, MaintenanceUnitsHr, StopBeforeEndMin&#xa;+ MaxSafeUfRateMlKgHr : double (&lt;= 13.0 KDOQI)&#xa;+ IsActive : long (0|1) | CreatedAtUtc : string" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#34D399;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="1250" y="45" width="465" height="275" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tbl_session" value="&lt;b&gt;DialysisSessionRecord (DialysisSessions — Core Event)&lt;/b&gt;&#xa;───────────────────────────────────────────────────&#xa;[PK] SessionId : string&#xa;[FK] PatientId : string&#xa;[FK] PrescriptionId : string&#xa;[FK] PrimaryNurseId : string&#xa;[FK] AttendingDoctorId : string?&#xa;+ MachineId : string&#xa;+ SessionStatus : PRE_CHECK|IN_PROGRESS|COMPLETED|ABORTED&#xa;+ ShiftStartedAtUtc, ShiftEndedAtUtc? : string&#xa;+ PreDialysisWeightKg, PostDialysisWeightKg? : double&#xa;+ TargetUltrafiltrationMl, ActualUltrafiltrationMl? : double&#xa;+ PreSystolicBp (45..280), PreDiastolicBp (25..180, &lt;SBP) : long&#xa;+ PreHeartRateBpm (30..240), PreTemperatureCelsius : double&#xa;+ AccessThrillBruitNormal : long (0|1)&#xa;+ PostSystolicBp?, PostDiastolicBp?, PostHeartRateBpm? : long&#xa;+ CalculatedSpKtV? : double |CalculatedUrrPercent? : double" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#064E3B;strokeColor=#10B981;fontColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="1250" y="340" width="465" height="285" as="geometry" />
+        </mxCell>
+
+        <!-- TELEMETRY, PRE-SYMPTOMS, INCIDENTS -->
+        <mxCell id="tbl_telemetry" value="&lt;b&gt;IntradialyticTelemetryRecord (Time-Series Sensor Stream)&lt;/b&gt;&#xa;─────────────────────────────────────────────────────────&#xa;[PK] TelemetryId : string&#xa;[FK] SessionId : string&#xa;+ RecordedAtUtc : string&#xa;+ SystolicBp (40..300), DiastolicBp (20..200) : long&#xa;+ HeartRateBpm (25..260) : long&#xa;+ BloodFlowRateMlMin (0..600, Qb) : double&#xa;+ DialysateFlowRateMlMin (0..1200, Qd) : double&#xa;+ UltrafiltrationRateMlHr (0..4000) : double&#xa;+ TotalFluidRemovedMl (&gt;= 0) : double&#xa;+ ArterialPressureMmHg (-400..50) : double&#xa;+ VenousPressureMmHg (-50..500) : double&#xa;+ TransmembranePressureMmHg (-100..600) : double&#xa;+ DialysateTemperatureCelsius (34.0..39.0) : double&#xa;+ DialysateConductivityMsCm (10.0..18.0) : double" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#38BDF8;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="845" y="440" width="380" height="265" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tbl_incidents" value="&lt;b&gt;ClinicalIncidentRecord + 1NF Child Tables&lt;/b&gt;&#xa;───────────────────────────────────────────────────&#xa;&lt;b&gt;ClinicalIncidentRecord (ClinicalIncidents)&lt;/b&gt;&#xa;  [PK] IncidentId : string | [FK] SessionId, ReportedByStaffId&#xa;  + RecordedAtUtc : string&#xa;  + IncidentType : IDH|CRAMP|CLOT|ACCESS_BLEED|PYROGENIC...&#xa;  + SeverityLevel : LOW|MODERATE|HIGH|CRITICAL&#xa;  + ClinicalNotes : string | IsResolved : long (0|1)&#xa;───────────────────────────────────────────────────&#xa;&lt;b&gt;IncidentSymptomRecord&lt;/b&gt; [PK: (IncidentId, SnomedCode)]&#xa;&lt;b&gt;IncidentInterventionRecord&lt;/b&gt; [PK: InterventionId, FK: IncidentId]&#xa;&lt;b&gt;SessionPreSymptomRecord&lt;/b&gt; [PK: (SessionId, SnomedCode)]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#450A0A;strokeColor=#F87171;fontColor=#FEF2F2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="1250" y="645" width="465" height="215" as="geometry" />
+        </mxCell>
+
+        <!-- LABS, MEDS, SYNC & AUDIT -->
+        <mxCell id="tbl_labs_meds" value="&lt;b&gt;Labs &amp; eMAR Tables (Longitudinal 3NF)&lt;/b&gt;&#xa;───────────────────────────────────────────────────&#xa;&lt;b&gt;PatientLabResultRecord (PatientLabResults)&lt;/b&gt;&#xa;  [PK] LabResultId : string&#xa;  [FK] PatientId : string | [FK] LoincCode : string&#xa;  [FK] SessionId : string?&#xa;  + SpecimenCollectedAtUtc : string&#xa;  + SamplingPhase : PRE_DIALYSIS|POST_DIALYSIS|INTERDIALYTIC&#xa;  + NumericValue : double | AbnormalFlag : N|L|H|LL|HH&#xa;───────────────────────────────────────────────────&#xa;&lt;b&gt;SessionMedicationAdministeredRecord&lt;/b&gt;&#xa;  [PK] AdministrationId : string&#xa;  [FK] SessionId, RxNormCode, AdministeredByStaffId&#xa;  + AdministeredAtUtc, DosageAmount, RouteCode&#xa;  + DualSignOffStaffId : string?" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#FBBF24;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="20" y="375" width="410" height="270" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tbl_sync_audit" value="&lt;b&gt;Offline Sync Outbox &amp; Validator QAPI Audit&lt;/b&gt;&#xa;───────────────────────────────────────────────────&#xa;&lt;b&gt;SyncOutboxItemRecord (SyncOutboxQueue)&lt;/b&gt;&#xa;  [PK] OutboxId : string&#xa;  + HlcTimestamp : string | AggregateType, AggregateId&#xa;  + OperationType : INSERT|UPDATE|SESSION_CLOSE&#xa;  + PayloadJson, PayloadSha256 : string&#xa;  + SyncStatus : PENDING|IN_FLIGHT|SYNCED|FAILED&#xa;───────────────────────────────────────────────────&#xa;&lt;b&gt;ValidatorAuditEventRecord (ValidatorAuditEvents)&lt;/b&gt;&#xa;  [PK] AuditEventId : string | [FK] SessionId, DoctorStaffId&#xa;  + CdssInferenceId, ActionType (ACCEPTED|OVERRIDDEN)&#xa;  + OverrideJustification, PatientOutcomeStatus : string" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#94A3B8;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="455" y="555" width="360" height="240" as="geometry" />
+        </mxCell>
+
+        <!-- PRE-COMPILED SQL VIEWS (04_Views_Projections.sql) -->
+        <mxCell id="tbl_sql_views" value="&lt;b&gt;Pre-Compiled Zero-Latency SQL Read Projections (04_Views_Projections.sql — Used by Active Shift Board &amp; Doctor Charts)&lt;/b&gt;&#xa;──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────&#xa;1. &lt;b&gt;ActiveShiftSessionBoardView (vw_ActiveShiftSessionBoard)&lt;/b&gt;: Joins DialysisSessions + Patients + Active DryWeight + Latest IntradialyticTelemetry&#xa;   ► Computes InterdialyticWeightGainKg = (PreDialysisWeightKg - CurrentTargetDryWeightKg) &amp; exposes LatestSystolicBp, LatestVenousPressureMmHg, LatestTmpMmHg in 1 query.&#xa;2. &lt;b&gt;PatientCurrentClinicalStateView (vw_PatientCurrentClinicalState)&lt;/b&gt;: Joins Patients + RenalEtiologyCatalog + Active DryWeight (EffectiveToUtc IS NULL) + Active VascularAccess.&#xa;3. &lt;b&gt;CrossPeriodLabComparisonView (vw_CrossPeriodLabComparison)&lt;/b&gt;: Set-based window aggregation comparing 30-day AvgLabValue vs. 90-day AvgLabValue per PatientId + LoincCode." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F766E;strokeColor=#2DD4BF;fontColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontSize=11.5;fontFamily=Courier New;" vertex="1" parent="pkg_3nf_schema">
+          <mxGeometry x="20" y="880" width="1695" height="175" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================================= -->
+        <!-- SWIMLANE 5: NOSQL LITEDB AI & FEATURE STORE -->
+        <!-- ========================================================================= -->
+        <mxCell id="pkg_nosql" value="5. Persistence_Unit.Entities — NoSQL Document Store (LiteDB)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#3B0764;strokeColor=#C084FC;fontColor=#F3E8FF;fontSize=13;fontStyle=1;startSize=30;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1810" y="660" width="550" height="1080" as="geometry" />
+        </mxCell>
+
+        <mxCell id="doc_predictor" value="&lt;b&gt;PredictorModelDocument (predictor_models)&lt;/b&gt;&#xa;──────────────────────────────────────────────────&#xa;[BsonId] ModelId : string&#xa;+ ModelName : string&#xa;+ TargetRiskDomain : IDH|ADMISSION_30D|HYPERKALEMIA...&#xa;+ SemanticVersion : string&#xa;+ ValidationRocAuc, ValidationSensitivity : double&#xa;+ ValidatorOverrideRate : double&#xa;+ FeatureWeights : Dictionary&amp;lt;string, double&amp;gt;&#xa;+ IsActive : bool | TrainedAtUtc : DateTimeOffset" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#581C87;strokeColor=#D8B4FE;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_nosql">
+          <mxGeometry x="25" y="50" width="500" height="210" as="geometry" />
+        </mxCell>
+
+        <mxCell id="doc_medpool" value="&lt;b&gt;PatientMedicationPoolDocument (patient_medication_pools)&lt;/b&gt;&#xa;──────────────────────────────────────────────────&#xa;[BsonId] PatientId : string&#xa;+ UpdatedAtUtc : DateTimeOffset&#xa;+ ActiveMedications : List&amp;lt;ActiveMedicationEntry&amp;gt;&#xa;  ├─ RxNormCode, GenericName, Dosage, Frequency&#xa;  └─ IsDialyzable : bool&#xa;+ KnownAllergyCodes : List&amp;lt;string&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#581C87;strokeColor=#D8B4FE;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_nosql">
+          <mxGeometry x="25" y="290" width="500" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="doc_inference" value="&lt;b&gt;CdssInferenceRecordDocument (cdss_inference_ledger)&lt;/b&gt;&#xa;──────────────────────────────────────────────────&#xa;[BsonId] InferenceId : string&#xa;+ SessionId, PatientId, ModelId : string&#xa;+ ModuleName : RISK_PREDICTOR|ADE_GUARD|CONFIG_OPTIMIZER&#xa;+ RiskProbabilityScore : double (0.0..1.0)&#xa;+ RiskSeverityBand : LOW|MODERATE|HIGH|CRITICAL&#xa;+ RecommendedActions : List&amp;lt;string&amp;gt;&#xa;+ ContributingFactors : Dictionary&amp;lt;string, double&amp;gt;&#xa;+ GeneratedAtUtc : DateTimeOffset" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#581C87;strokeColor=#D8B4FE;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_nosql">
+          <mxGeometry x="25" y="510" width="500" height="225" as="geometry" />
+        </mxCell>
+
+        <mxCell id="doc_features" value="&lt;b&gt;PatientFeatureSnapshotDocument (patient_feature_store)&lt;/b&gt;&#xa;──────────────────────────────────────────────────&#xa;[BsonId] SnapshotId : string&#xa;+ PatientId, SessionId : string&#xa;+ CapturedAtUtc : DateTimeOffset&#xa;+Rolling30DayIdhRate : double&#xa;+ RollingMeanIdwgKg : double&#xa;+ LatestPreDialysisPotassiumMeqL : double&#xa;+ LatestHemoglobinGdl : double&#xa;+ EngineeredFeatures : Dictionary&amp;lt;string, double&amp;gt;&#xa;  (Stores Mendeley 24-column clinical feature vector)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#581C87;strokeColor=#D8B4FE;fontColor=#F8FAFC;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="pkg_nosql">
+          <mxGeometry x="25" y="765" width="500" height="250" as="geometry" />
+        </mxCell>
+
+        <!-- KEY ARCHITECTURAL DEPENDENCY ARROWS -->
+        <mxCell id="edge_mw_svc" value="Invokes Scoped" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34D399;strokeWidth=2;fontColor=#A7F3D0;fontSize=11;fontStyle=1;" edge="1" parent="1" source="pkg_middleware" target="pkg_services">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_svc_repo" value="Constructor DI (Scoped)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38BDF8;strokeWidth=2;fontColor=#BAE6FD;fontSize=11;fontStyle=1;" edge="1" parent="1" source="pkg_services" target="pkg_persistence_repos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_repo_sql" value="Dapper Parameterized SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F59E0B;strokeWidth=2;fontColor=#FDE68A;fontSize=11;fontStyle=1;" edge="1" parent="1" source="pkg_persistence_repos" target="pkg_3nf_schema">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_repo_nosql" value="LiteDB BSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C084FC;strokeWidth=2;fontColor=#E9D5FF;fontSize=11;fontStyle=1;" edge="1" parent="1" source="pkg_persistence_repos" target="pkg_nosql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

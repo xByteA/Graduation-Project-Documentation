@@ -1,0 +1,208 @@
+<mxfile host="app.diagrams.net" modified="2026-11-07T19:35:00.000Z" agent="Antigravity" version="24.7.0" type="device">
+  <diagram id="nephroedge-headstart-milestones" name="NephroEdge Headstart Period Milestone Architecture">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="#FFFFFF" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== LEFT VERTICAL BAND: USER INTERFACE ==================== -->
+        <mxCell id="band_ui" value="User&#xa;Interface&#xa;(Edge Clients)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F5EBE0;strokeColor=#E3D5CA;fontColor=#4A3B20;fontStyle=1;fontSize=16;startSize=40;rounded=0;horizontal=0;arcSize=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="150" height="980" as="geometry" />
+        </mxCell>
+
+        <!-- Users Avatar Group -->
+        <mxCell id="ui_users" value="Care Staff&#xa;(Nurses &amp; Doctors)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#64748B;strokeColor=#334155;fontColor=#334155;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="10" y="270" width="30" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- [M2 Active] Doctor Desktop Workstation -->
+        <mxCell id="node_desktop" value="[M2 ACTIVE]&#xa;Doctor Workstation&#xa;Doctor_interface/&#xa;(React 18 + Vite + TS)" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#1E293B;strokeColor=#E11D48;strokeWidth=2;fontColor=#F8FAFC;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="75" y="200" width="120" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- [M4 Target] Mobile Bedside Tablet -->
+        <mxCell id="node_mobile" value="[M4 TARGET]&#xa;Nurse Bedside Tablet&#xa;nephroedge-nurse-app.apk&#xa;(1-Tap Vitals &amp; Vitals Board)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="75" y="340" width="120" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- [M4 Target] Ward Telemetry Station -->
+        <mxCell id="node_ward" value="[M4 TARGET]&#xa;Ward Matrix Dashboard&#xa;telemetry-dashboard/&#xa;(Real-Time Chair Grid)" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#0F766E;strokeColor=#115E59;fontColor=#CCFBF1;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="75" y="520" width="120" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- [M1 Done] Edge SQLite LocalDB -->
+        <mxCell id="node_edge_sqlite" value="[M1 DONE]&#xa;SQLite LocalDB&#xa;3NF/BCNF WAL DB&#xa;(Persistence_Unit)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#2563EB;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="75" y="660" width="120" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- [M7 Target] Photino.NET & Velopack Wrapper -->
+        <mxCell id="node_wrapper" value="[M7 TARGET]&#xa;Desktop Packaging&#xa;Photino.NET + Velopack&#xa;(Native ~20MB .exe + Updater)" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontStyle=1;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="75" y="820" width="120" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Dialysis Machine Sensor Relay -->
+        <mxCell id="node_machine" value="[POST-HEADSTART]&#xa;Dialysis Machine IoT&#xa;Fresenius / B. Braun&#xa;(RS-232 / TCP Relay)" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;fontStyle=1;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="75" y="930" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== MAIN HORIZONTAL BANDS ==================== -->
+
+        <!-- BAND 1: CI/CD & Research Validation (Top - Soft Yellow) -->
+        <mxCell id="band_cicd" value="Layer 1: Continuous Integration, Research Repos &amp; Test Harness (Headstart Quality Gates)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FEFAE0;strokeColor=#EAB308;fontColor=#713F12;fontStyle=1;fontSize=15;startSize=28;rounded=0;horizontal=1;arcSize=0;" vertex="1" parent="1">
+          <mxGeometry x="230" y="80" width="1290" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd_unit_tests" value="[M1 DONE]&#xa;Tests_Unit Suite&#xa;Passed 6/6 Deterministic&#xa;Tests (1,185 ms)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontStyle=1;fontSize=10;" vertex="1" parent="band_cicd">
+          <mxGeometry x="40" y="48" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd_fhir_sdk" value="[M2 ACTIVE]&#xa;Firely .NET SDK (Hl7.Fhir.R4)&#xa;FirelyTeam/firely-net-sdk&#xa;FHIR R4 Patient Exporter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE4E6;strokeColor=#E11D48;strokeWidth=2;fontColor=#881337;fontStyle=1;fontSize=10;" vertex="1" parent="band_cicd">
+          <mxGeometry x="230" y="48" width="180" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd_synthea" value="[M6 TARGET]&#xa;Synthea ESRD Cohort&#xa;synthetichealth/synthea&#xa;100 Synthetic Patient Tests" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;strokeWidth=1.5;fontColor=#581C87;fontStyle=1;fontSize=10;" vertex="1" parent="band_cicd">
+          <mxGeometry x="450" y="48" width="180" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd_github" value="[M7 TARGET]&#xa;GitHub Actions CI/CD&#xa;Automated Build &amp;&#xa;Velopack Delta Releases" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#1E293B;fontStyle=1;fontSize=10;" vertex="1" parent="band_cicd">
+          <mxGeometry x="670" y="48" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd_amendment" value="AMENDMENT X&#xa;NEPHRO-NO-FABRICATED-&#xa;MED-RULES-01&#xa;(0 AI Rules · KDIGO/MIMIC Only)" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#FEF08A;strokeColor=#CA8A04;fontColor=#713F12;fontStyle=1;fontSize=9;" vertex="1" parent="band_cicd">
+          <mxGeometry x="1060" y="42" width="190" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- BAND 2: Session Management & Guardrails (Soft Green) -->
+        <mxCell id="band_sec" value="Layer 2: Session Management, Guardrails &amp; Real-Time Link" style="swimlane;whiteSpace=wrap;html=1;fillColor=#D8F3DC;strokeColor=#22C55E;fontColor=#14532D;fontStyle=1;fontSize=15;startSize=28;rounded=0;horizontal=1;arcSize=0;" vertex="1" parent="1">
+          <mxGeometry x="230" y="230" width="1290" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_lb" value="Clinic LAN Gateway&#xa;Reverse Proxy (:5000)&#xa;TLS &amp; RequestContext" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F59E0B;strokeColor=#D97706;fontColor=#FFFFFF;fontStyle=1;fontSize=10;" vertex="1" parent="band_sec">
+          <mxGeometry x="40" y="42" width="85" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_shifthub" value="[M5 TARGET]&#xa;SignalR ShiftHub&#xa;Real-Time Doctor ↔ Nurse Link&#xa;Directives &amp; Physician Sign-off" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#4C1D95;fontStyle=1;fontSize=10;" vertex="1" parent="band_sec">
+          <mxGeometry x="170" y="50" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_cql" value="[M3 TARGET]&#xa;HL7 CQL Engine&#xa;cqframework/clinical_quality&#xa;Deterministic KDIGO Rules" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=1.5;fontColor=#115E59;fontStyle=1;fontSize=10;" vertex="1" parent="band_sec">
+          <mxGeometry x="390" y="50" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_mimic" value="[M4 TARGET]&#xa;MIT MIMIC-IV Guardrails&#xa;MIT-LCP/mimic-code&#xa;IDH Criteria (ΔSBP ≥ 20 mmHg)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontColor=#064E3B;fontStyle=1;fontSize=10;" vertex="1" parent="band_sec">
+          <mxGeometry x="610" y="50" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_sync_outbox" value="[M6 TARGET]&#xa;Dotmim.Sync &amp; Outbox&#xa;Mimetis/Dotmim.Sync&#xa;HLC + SHA-256 Outbox Queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF08A;strokeColor=#CA8A04;fontColor=#713F12;fontStyle=1;fontSize=10;" vertex="1" parent="band_sec">
+          <mxGeometry x="840" y="50" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_polly" value="[M6 TARGET]&#xa;Polly v8 Resilience&#xa;Circuit Breaker &amp; Retries" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#064E3B;fontStyle=1;fontSize=10;" vertex="1" parent="band_sec">
+          <mxGeometry x="1060" y="50" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- BAND 3: Data Persistence Tier (Dual-Speed Database - Soft Blue) -->
+        <mxCell id="band_data" value="Layer 3: Data Persistence &amp; Dual-Speed Database Architecture" style="swimlane;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;fontStyle=1;fontSize=15;startSize=28;rounded=0;horizontal=1;arcSize=0;" vertex="1" parent="1">
+          <mxGeometry x="230" y="390" width="1290" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="data_light" value="[M4 TARGET] ⚡ Light DB&#xa;vw_ActiveShiftBoard&#xa;Live Bedside Vitals (0ms)&#xa;&amp; Intradiffusion Fluid Gain" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#10B981;strokeColor=#047857;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=10;" vertex="1" parent="band_data">
+          <mxGeometry x="210" y="45" width="180" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="data_heavy" value="[M1 DONE] 🏛️ Heavy DB&#xa;3NF Longitudinal Store&#xa;6 Relational Tables + SCD-2&#xa;ICD-10, LOINC, RxNorm, SNOMED" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#1E40AF;strokeColor=#1E3A8A;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=10;" vertex="1" parent="band_data">
+          <mxGeometry x="460" y="42" width="220" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="data_litedb" value="[M1 DONE] 🍃 LiteDB NoSQL&#xa;Rule Catalog Cache &amp;&#xa;CDSS Inference Ledger" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=8;fillColor=#6366F1;strokeColor=#4338CA;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=10;" vertex="1" parent="band_data">
+          <mxGeometry x="750" y="48" width="170" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="data_postgres" value="[POST-HEADSTART] ☁️&#xa;Central PostgreSQL Hub&#xa;Multi-Clinic Warehouse&#xa;(Dotmim.Sync Target)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#E879F9;strokeColor=#A21CAF;fontColor=#4A044E;fontStyle=1;fontSize=10;" vertex="1" parent="band_data">
+          <mxGeometry x="1000" y="48" width="180" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- BAND 4: Business Logic & .NET 9 Modular Monolith (Soft Purple) -->
+        <mxCell id="band_app" value="Layer 4: Business Logic &amp; .NET 9 Modular Monolith Engine (NephroEdge.B2B.slnx)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#A855F7;fontColor=#581C87;fontStyle=1;fontSize=15;startSize=28;rounded=0;horizontal=1;arcSize=0;" vertex="1" parent="1">
+          <mxGeometry x="230" y="580" width="1290" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="app_monolith" value="[M1 DONE]&#xa;.NET 9 Core Engine&#xa;In-Process on Clinic PC&#xa;(Api_Host + Contracts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#312E81;strokeColor=#1E1B4B;fontColor=#FFFFFF;fontStyle=1;fontSize=10;" vertex="1" parent="band_app">
+          <mxGeometry x="40" y="50" width="140" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="app_patient" value="[M2 ACTIVE]&#xa;PatientRegistration&#xa;14-Digit NID Parser&#xa;BSA / TBW &amp; CDC Isolation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE4E6;strokeColor=#E11D48;strokeWidth=2;fontColor=#881337;fontStyle=1;fontSize=10;" vertex="1" parent="band_app">
+          <mxGeometry x="220" y="50" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="app_orders" value="[M3 TARGET]&#xa;DoctorOrdersService&#xa;Dialysis Rx (Qb/Qd/Bath)&#xa;SCD-2 Dry Weight History" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontStyle=1;fontSize=10;" vertex="1" parent="band_app">
+          <mxGeometry x="420" y="50" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="app_session" value="[M4 TARGET]&#xa;NurseSessionService&#xa;Daugirdas 2nd-gen spKt/V&#xa;Shift Board &amp; Vitals Logic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#4C1D95;fontStyle=1;fontSize=10;" vertex="1" parent="band_app">
+          <mxGeometry x="620" y="50" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="app_validator" value="[M6 TARGET]&#xa;ValidatorAdminService&#xa;GAHAR Accreditation KPIs&#xa;Water TDS &amp; Shift Audits" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#14532D;fontStyle=1;fontSize=10;" vertex="1" parent="band_app">
+          <mxGeometry x="820" y="50" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="app_erp_bridge" value="[M6 TARGET]&#xa;ErpBridgeController&#xa;Outbox Webhook Relays&#xa;to ERPNext &amp; Odoo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontColor=#7C2D12;fontStyle=1;fontSize=10;" vertex="1" parent="band_app">
+          <mxGeometry x="1020" y="50" width="160" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- BAND 5: EXTERNAL ECOSYSTEM & POST-HEADSTART EXPANSION (Bottom Tier) -->
+        <mxCell id="band_ext" value="Layer 5: External Open-Source ERPs, EMR Standards &amp; Scalable AI CDSS Engine" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#0F172A;fontStyle=1;fontSize=15;startSize=28;rounded=1;horizontal=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="760" width="1290" height="300" as="geometry" />
+        </mxCell>
+
+        <!-- SUB-BOX 1: Open-Source ERP Bridges -->
+        <mxCell id="box_erp" value="💼 [M6 TARGET] Open-Source ERP Bridges (Outbox Webhooks)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;fontColor=#1E40AF;fontStyle=1;fontSize=12;startSize=26;rounded=1;" vertex="1" parent="band_ext">
+          <mxGeometry x="30" y="45" width="370" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="erp_next" value="📦 ERPNext Healthcare (frappe/health)&#xa;• Consumables Auto-Deduction (Dialyzers, Lines)&#xa;• Acid Concentrate, Bicarb &amp; EPO Lot Tracking&#xa;• Session Completion Stock Reconciliation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E3A8A;fontStyle=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="box_erp">
+          <mxGeometry x="15" y="38" width="340" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="erp_odoo" value="🏛️ Odoo Community Edition (odoo/odoo + OCA)&#xa;• Patient Invoicing &amp; Copayment Balancing&#xa;• Mandatory Egyptian ETA E-Invoicing Bridge&#xa;• Saudi ZATCA Phase 2 E-Invoicing Compliant" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E3A8A;fontStyle=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="box_erp">
+          <mxGeometry x="15" y="135" width="340" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- SUB-BOX 2: Clinical Interoperability & Commercial BMC -->
+        <mxCell id="box_interop" value="🏥 [M6 TARGET] Clinical Interop &amp; Commercial Layer" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;fontColor=#14532D;fontStyle=1;fontSize=12;startSize=26;rounded=1;" vertex="1" parent="band_ext">
+          <mxGeometry x="430" y="45" width="370" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="emr_medplum" value="🔥 Medplum / HAPI FHIR Server&#xa;• Headless FHIR R4 Clinical Repository&#xa;• Export Bundles (Patient, Observation, eMAR)&#xa;• Instant Health Data Portability Proof" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#064E3B;fontStyle=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="box_interop">
+          <mxGeometry x="15" y="38" width="340" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="bmc_landing" value="🌐 [COMMERCIAL DONE] Corporate Landing &amp; BMC&#xa;• Astro v5 + GSAP + business-model-canvas.html&#xa;• 48-Hour Digitization &amp; GAHAR Compliance ROI&#xa;• Physician Sign-Off Liability Shield" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#064E3B;fontStyle=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="box_interop">
+          <mxGeometry x="15" y="135" width="340" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- SUB-BOX 3: Post-Headstart AI CDSS Engine -->
+        <mxCell id="box_cdss" value="🧠 [POST-HEADSTART EXPANSION] The 3 Scalable CDSS Modules" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#A855F7;fontColor=#6B21A8;fontStyle=1;fontSize=12;startSize=26;rounded=1;" vertex="1" parent="band_ext">
+          <mxGeometry x="830" y="45" width="430" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="cdss_m1" value="⚠️ Module 1: Crash &amp; Hospitalization Predictor&#xa;• Intra-Dialytic Hypotension (IDH) Crash ML&#xa;• Bi-Weekly Hospital Admission Risk Scoring" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9333EA;fontColor=#581C87;fontStyle=1;fontSize=9;align=left;spacingLeft=8;" vertex="1" parent="box_cdss">
+          <mxGeometry x="15" y="35" width="400" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="cdss_m2" value="💊 Module 2: ADE Mitigation &amp; Prescription Decision Trees&#xa;• DDInter Drug Conflict Engine &amp; Nephrotoxic Pairs&#xa;• Cross-Period LOINC Biomarker Drift Detection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9333EA;fontColor=#581C87;fontStyle=1;fontSize=9;align=left;spacingLeft=8;" vertex="1" parent="box_cdss">
+          <mxGeometry x="15" y="98" width="400" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="cdss_m3" value="🎛️ Module 3: Real-Time Session Config Optimizer&#xa;• MedGemma &amp; AutoML Dynamic Machine Parameters&#xa;• Personalized Dialysate Bath &amp; Heparin Dosing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9333EA;fontColor=#581C87;fontStyle=1;fontSize=9;align=left;spacingLeft=8;" vertex="1" parent="box_cdss">
+          <mxGeometry x="15" y="160" width="400" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CONNECTIONS / DATA ARROWS ==================== -->
+        <mxCell id="c_users_desk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E11D48;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="ui_users" target="node_desktop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_users_mobile" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="ui_users" target="node_mobile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_desk_gateway" value="HTTP JSON (:5000)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;endArrow=classic;fontSize=10;" edge="1" parent="1" source="node_desktop" target="sec_lb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mobile_gateway" value="LAN Wi-Fi (:5000)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;fontSize=10;" edge="1" parent="1" source="node_mobile" target="sec_lb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_gateway_monolith" value="RequestContext" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=classic;fontSize=10;" edge="1" parent="1" source="sec_lb" target="app_monolith">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_app_data" value="Atomic Dapper 3NF" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;startArrow=classic;endArrow=classic;fontSize=10;" edge="1" parent="1" source="band_app" target="data_heavy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_app_light" value="Zero-Latency Views" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#10B981;strokeWidth=2;startArrow=classic;endArrow=classic;fontSize=10;" edge="1" parent="1" source="app_session" target="data_light">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_app_erp" value="Outbox Webhooks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#EA580C;strokeWidth=2;endArrow=classic;fontStyle=1;fontSize=10;" edge="1" parent="1" source="app_erp_bridge" target="box_erp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_app_fhir" value="FHIR R4 Bundles" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;fontStyle=1;fontSize=10;" edge="1" parent="1" source="cicd_fhir_sdk" target="emr_medplum">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_app_cdss" value="gRPC Shadow Loop" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#9333EA;strokeWidth=2;startArrow=classic;endArrow=classic;dashed=1;fontStyle=1;fontSize=10;" edge="1" parent="1" source="band_app" target="box_cdss">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

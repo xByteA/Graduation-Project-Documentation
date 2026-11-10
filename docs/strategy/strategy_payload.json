@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "client": "Generic Client",
+    "project": "Digital Transformation",
+    "domain": "Business Operations",
+    "query": "kidney care dialysis clinical decision support business model canvas case studies Strive Health Outset Medical Diaverum",
+    "generated_at": "2026-11-05 08:00:37"
+  },
+  "research": [],
+  "templates": {
+    "business_case": {
+      "title": "Business Case & Investment Justification",
+      "sections": [
+        "Executive Summary & Mission Statement",
+        "Problem Statement & Current Process Bottlenecks",
+        "Proposed Solution & Technical Architecture",
+        "Financial Analysis & ROI Projection (CAPEX vs OPEX)",
+        "Risk Assessment & Mitigation Strategies",
+        "Project Implementation Timeline & Milestones"
+      ]
+    },
+    "tiered_proposal": {
+      "title": "Tiered Project Proposal & Pricing Estimates",
+      "sections": [
+        "Executive Summary & Value Proposition",
+        "Understanding of Goals & Pain Points",
+        "Tiered Options Layout (Standard vs Premium vs Employment)",
+        "Pricing and Payment Schedules",
+        "Proof of Concept / Technical Credentials",
+        "Acceptance & Next Steps"
+      ]
+    },
+    "requirements_checklist": {
+      "title": "Discovery Requirements Checklist",
+      "sections": [
+        "System Objectives & Technical Boundary Conditions",
+        "Functional Requirements Checklist",
+        "Non-Functional Requirements (Security, Performance)",
+        "Data Model & Integration Requirements",
+        "Deployment & Compliance Checklists"
+      ]
+    },
+    "change_order": {
+      "title": "Scope Change Order Template",
+      "sections": [
+        "Change Order Details (ID, Date, Client)",
+        "Description of Requested Scope Modification",
+        "Technical Impact & Architectural Changes",
+        "Schedule & Timeline Adjustments",
+        "Cost & Budget Adjustments",
+        "Authorization & Approval Signatures"
+      ]
+    },
+    "scope_of_work": {
+      "title": "Scope of Work & Deliverables SOW",
+      "sections": [
+        "Project Overview & Objectives",
+        "Detailed Work Breakdown Structure (WBS)",
+        "Deliverables and Milestones Checklist",
+        "Explicit Exclusions (Out of Scope Items)",
+        "Acceptance Criteria & Test Plans",
+        "Roles & RACI Matrix"
+      ]
+    },
+    "master_services_agreement": {
+      "title": "Master Services Agreement MSA",
+      "sections": [
+        "Scope of Services Overview",
+        "Payment Terms, Invoicing & Late Fees",
+        "Intellectual Property Ownership (IP Allocation)",
+        "Liability Limitations & Indemnification",
+        "Term, Termination & Off-boarding Procedures",
+        "Governing Law & Dispute Resolution Clauses"
+      ]
+    }
+  }
+}
