@@ -18,7 +18,8 @@ Graduation-Project-Documentation/
 │   ├── nephroedge-cdss-data-modules.png                          # Dual-Speed DB, Role Interfaces & 3 Scalable CDSS Modules
 │   ├── nephroedge-architecture-layered.drawio                    # Editable Draw.io Layered Architecture
 │   ├── backend-schema-class-diagram.drawio                       # Editable Draw.io Backend Schema Class Diagram
-│   ├── BACKEND_DESIGN_LOG.md                                     # ADRs 001–006 & Sacred Amendments I–XIV
+│   ├── BACKEND_DESIGN_LOG.md                                     # ADRs 001–006 & Sacred Amendments I–XV
+│   ├── REFERENCE_REPOS_ANALYSIS.md                               # Upstream CQL/FHIR/RxNorm/KDIGO CS Extraction & M1–M2 Specs
 │   └── HACKATHON_PLAN_DIAGRAMS.md                                # Living Mermaid Architecture & Sequence Diagrams
 ├── api/
 │   └── API_CONTRACTS_V1.md                                       # v1 Mobile Sync, Heavy AI & Doctor/Desktop Endpoints
@@ -54,5 +55,6 @@ Graduation-Project-Documentation/
 * **Amendment X (`NEPHRO-NO-FABRICATED-MED-RULES-01`):** Zero AI-invented medical rules; 100% accredited standards (MIT MIMIC-IV, KDIGO 2026, KDOQI, NLM RxNorm/DDInter, LOINC 99737-9, IEC 60601-1-8, IEC 62304 Class C, FDA Jan 2026 CDS Criterion 4).
 * **Amendment XI (`NEPHRO-NO-SINGLETON-LUST-01`):** Zero Singletons on domain services, repositories, or scaling/AI modules (`Scoped`/`Transient` only; stateless driver factories only).
 * **Amendment XII (`NEPHRO-DORA-GITHUB-SYNC-01`):** DORA small-step workflow synchronized across all 5 repositories.
-* **Amendment XIII (`NEPHRO-TEST-EVERY-CLASS-01`):** Zero untested backend classes (`7/7` suites passing against the 12,404-row Mendeley dataset).
+* **Amendment XIII (`NEPHRO-TEST-EVERY-CLASS-01`):** Zero untested backend classes (`9/9` suites passing against the 12,404-row Mendeley dataset).
 * **Sacred Amendment XIV (`NEPHRO-SACRED-ONE-CLASS-ONE-FILE-01`):** Strictly **1 Class / 1 Interface / 1 Record Per `.cs` File** and **Zero God-Object Switchboards**.
+* **Amendment XV (`NEPHRO-PURE-CS-TAXONOMY-01`):** Pure Computer Science & Software Engineering taxonomy in all architecture diagrams, plans, and contracts (DAGs, ASTs, FSMs, predicate evaluators).

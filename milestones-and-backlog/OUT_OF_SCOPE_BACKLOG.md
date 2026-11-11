@@ -57,3 +57,11 @@
 - **Implementation Tasks:**
   - [ ] Wire `Dotmim.Sync` bidirectional delta sync between clinic edge SQLite (`Light/Local DB`) and central PostgreSQL (`Heavy DB`) using Hybrid Logical Clocks (`HlcTimestamp`) + SHA-256 payload verification.
   - [ ] Build RS-232 / HL7 IEEE 11073 serial listener for Fresenius 4008S/5008S and B. Braun Dialog+ machines to auto-populate `POST /api/v1/sessions/{id}/telemetry`.
+
+### 2.4 Unit-Wide Cohort & Water Room Surveillance (`M2-SURVEILLANCE`)
+- **Why Deferred:** Headstart prototype prioritizes individual patient active shift workflows, deterministic decision trees, and doctor orders over spatial-temporal clinic sensor clustering.
+- **Target Repo & Unit:** `Graduation-Project-Backend` (`Services_Unit/Surveillance/CohortWaterAndTubingSurveillancePlugin.cs`).
+- **Implementation Tasks:**
+  - [ ] Implement spatial-temporal clustering algorithm across active chairs on `vw_ActiveShiftBoard`.
+  - [ ] Detect unit-wide blood pressure spikes or sudden hemolysis signatures indicating dialysate water contamination (chloramine / endotoxin thresholds).
+  - [ ] Broadcast unit-wide emergency alert to nurse and doctor dashboards.
