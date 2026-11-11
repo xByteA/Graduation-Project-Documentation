@@ -1178,3 +1178,38 @@ Executed via `Tests_Unit/DecisionSupportModuleTests.cs`:
 * **All 8 Decision Support verification sub-suites passed (100% PASS).**
 * Evaluated 200 real hemodialysis sessions from Mendeley dataset `dataset_11.csv.zip`.
 * Verified 0 Singletons in DI container across independent execution scopes.
+
+
+---
+
+## 8. Module 3: `MIT-LCP/mimic-code`, Hemodynamic Feature Extraction & Two-Tier Risk Prediction
+
+### 8.1 Upstream Reference Standards & Empirical Foundation
+| Domain | Authoritative Source | Pure CS Construct / Equation |
+| :--- | :--- | :--- |
+| **Sensor Artifact Sanitization** | [`MIT-LCP/mimic-code`](https://github.com/MIT-LCP/mimic-code) (`vitalsign.sql`) + SQLite `CHECK` | Interval predicate filter ($45 \le \text{SBP} \le 280$, $25 \le \text{DBP} \le 180$, $\text{SBP} > \text{DBP}$, $30 \le \text{HR} \le 220$) stripping corrupted ticks prior to feature extraction. |
+| **OLS Trend & Feature Vector** | Sliding Causal Window ($t - 60\text{ min} \to t$) | Ordinary Least-Squares linear regression slope $\frac{d\text{SBP}}{dt} = \frac{\sum (t_i - \bar{t})(y_i - \bar{y})}{\sum (t_i - \bar{t})^2}$, $\text{MAP} = \frac{\text{SBP} + 2\cdot\text{DBP}}{3}$, Pulse Pressure, and 10-session nadir SBP lag min/mean. |
+| **Deterministic Crash State Machine** | **KDOQI** + **Flythe et al.** (JASN 2015) + **IEC 60601-1-8** | `Nadir90` ($\text{SBP} < 90$) or KDOQI drop ($\Delta\text{SBP} \ge 20$ / $\Delta\text{MAP} \ge 10$ at $\text{SBP} < 100$) $\implies$ `Critical` / `HighRed` ($1.4\text{–}2.8\text{ Hz}$); `Nadir100` + negative slope $\implies$ `High` / `MediumYellow` ($0.4\text{–}0.8\text{ Hz}$). |
+| **White-Box Explainability** | **FDA Jan 2026 Non-Device CDS Criterion 4** | Top-3 driver attributions (`RiskDriverAttributionItem`) + explicit algorithm/citation/verification payload (`FdaCriterion4TransparencyDisclosure`). |
+| **Empirical Dataset Signal** | Mendeley `dataset_11.csv.zip` (`12,404` sessions) | `2,481` `SI` events (`20.00%`), `Mean SI SBP = 145.94` vs. `Mean NO SBP = 126.83` (`PP = 81.4` vs. `66.4` mmHg), demonstrating baseline pre-load susceptibility vs. intradialytic drop kinetics. |
+
+### 8.2 Two-Tier Prediction & Resilience Pipeline
+
+```mermaid
+flowchart LR
+    IN["IntradialyticRiskScoringHybridInput (Light Window + Heavy 10-Session Lags)"] --> FLT["MimicIvTelemetryArtifactFilter"]
+    FLT --> EXT["TimeSeriesWindowFeatureExtractor"]
+    EXT --> SPLIT{"Prefer Remote AI?"}
+    SPLIT -- Yes --> RMT["RemoteAiPredictionAdapter (POST /api/v1/ai/idh-predict, 2s Timeout)"]
+    RMT -- "HTTP Error / Timeout / Offline" --> LOC["HemodynamicThresholdPredictor (Local Fallback)"]
+    SPLIT -- No --> LOC
+    RMT -- "200 OK" --> LEDGER["AiNoSqlRepository.UpsertMlPrediction (LiteDB SHA-256)"]
+    LOC --> LEDGER
+    LEDGER --> OUT["IntradialyticRiskAssessmentResult (Score + Top-3 Drivers + Criterion 4)"]
+```
+
+### 8.3 Component Inventory (`backend/Services_Unit/RiskPrediction/` — 25 Discrete Types)
+Strictly enforcing **Amendment XI (Zero Singletons)**, **Sacred Amendment XIV (`1-File-1-Class`)**, **Amendment XV (Pure CS Taxonomy)**, and **Amendment XIX (Explicit Data-Tier DTO Naming)**:
+1. `Contracts/`: `RiskBand`, `AlarmPriorityTier`, `RiskPredictionExecutionSource`, `IntradialyticTelemetryTickSample`, `SanitizedTelemetryWindowResult`, `HemodynamicWindowAndLagFeatureVector`, `RiskDriverAttributionItem`, `FdaCriterion4TransparencyDisclosure`, `IntradialyticRiskScoringHybridInput`, `IntradialyticRiskAssessmentResult`, `RemoteAiEndpointOptions`, `RemoteAiIdhRequestPayload`, `RemoteAiFeatureWeightItem`, `RemoteAiIdhResponsePayload`.
+2. `Interfaces/`: `ITelemetryArtifactFilter`, `ITimeSeriesFeatureExtractor`, `IHemodynamicRiskPredictor`, `IRemoteModelPredictor`, `IRiskPredictionModule`.
+3. `Filters/`, `FeatureExtraction/`, `Predictors/`, `Engine/`, `DependencyInjection/`: `MimicIvTelemetryArtifactFilter`, `TimeSeriesWindowFeatureExtractor`, `HemodynamicThresholdPredictor`, `RemoteAiPredictionAdapter`, `RiskPredictionModule`, `RiskPredictionServiceExtensions`.
