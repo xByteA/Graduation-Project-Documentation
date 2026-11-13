@@ -25,13 +25,13 @@
   - [ ] Implement `IdentityService.AuthenticateStaffAsync`: issue scoped `RequestContext` token with `StaffId` and `StaffRole`.
   - [ ] Add unit tests in `Tests_Unit` for expired tokens, role violations (`NURSE` attempting `SignPrescriptionAsync`), and inactive staff (`IsActive = 0`).
 
-### 1.3 Desktop Direct In-Process C# Binding (`M6-DESKTOP-DIRECT`)
-- **Why Deferred:** During the Headstart period, the Desktop UI (`Doctor_interface` / `Nurse interface`) and Localhost Troubleshooter communicate via essential local HTTP endpoints (`127.0.0.1:5050`) for rapid UI integration.
+### 1.3 Desktop Direct In-Process C# Binding (`M6-DESKTOP-DIRECT`) — DONE (`NephroEdge.Desktop`)
+- **Status (Resolved 2026-11-13, `ADR-007`/`ADR-008`):** Completed in `NephroEdge.Desktop` (Avalonia `.NET 9`); only legacy web prototypes (`Doctor_interface/` / `Nurse interface/`) remain outside direct C# DI.
 - **Target Repo & Unit:** `Graduation-Project-Desktop` + `Graduation-Project-Backend`.
 - **Implementation Tasks:**
-  - [ ] Reference `Services_Unit`, `Middleware_Unit`, and `Persistence_Unit` `.csproj` directly inside the `Photino.NET` / Desktop host process.
-  - [ ] Replace local `fetch('http://127.0.0.1:5050/api/v1/...')` calls in the Desktop app with direct C# DI-scoped calls to `ClinicalPipelineFacade` and `PersistenceFacade`.
-  - [ ] Keep HTTP endpoints strictly for Mobile Bedside LAN sync (`Graduation-Project-Mobile`) and Heavy AI service calls (`Graduation-Project-AI`).
+  - [x] Reference `Services_Unit` and `Persistence_Unit` `.csproj` directly inside `NephroEdge.Desktop` (`ClinicWorkspaceBootstrap` hosts `AddNephroEdgeBackend`; `Middleware_Unit` auth/RBAC stays deferred under `1.2 M2-AUTH`).
+  - [x] Invoke `Services_Unit` (`Core`, `Analytics`, `DecisionSupport`, `RiskPrediction`) and atomic `Persistence_Unit` repository interfaces directly via Scoped `IServiceScopeFactory` DI (zero HTTP hop, superseding `PersistenceFacade` in Desktop).
+  - [x] Keep `:5050` (`LocalSyncHttpHost`) strictly for Bedside Mobile tablet sync (`Graduation-Project-Mobile`) and legacy prototypes, and reserve HTTP/gRPC endpoints for Heavy AI (`Graduation-Project-AI`).
 
 ---
 
