@@ -2,17 +2,17 @@
 
 ## Documentation Hub
 
-### Update Desktop repository references if transferred from `AhmedNasser-bug` to `xByteA`
+### Transfer Desktop & Mobile repositories from `AhmedNasser-bug` to `xByteA` when org provisioning opens
 
-**What:** Sync any repository links mentioning `Graduation-Project-Desktop` once `xByteA/Graduation-Project-Desktop` is created or transferred.
+**What:** Transfer or mirror `AhmedNasser-bug/Graduation-Project-Desktop` and `AhmedNasser-bug/Graduation-Project-Mobile` into the `xByteA` organization (and deploy `Graduation-Project-AI` once Headstart Phase ML work starts).
 
-**Why:** Ensures onboarding links across the Master Docs Hub resolve cleanly for every team member.
+**Why:** Unifies repository ownership across all `xByteA` graduation project repositories for team members.
 
-**Context:** During `v0.2.0.0`, the Desktop workstation repository was provisioned privately under `https://github.com/AhmedNasser-bug/Graduation-Project-Desktop.git`; `knowledge-base` docs currently reference the repo name without hardcoded broken clone URLs.
+**Context:** Both `https://github.com/AhmedNasser-bug/Graduation-Project-Desktop` and `https://github.com/AhmedNasser-bug/Graduation-Project-Mobile` are currently provisioned as `PUBLIC` repositories under `AhmedNasser-bug` (alongside `https://github.com/AhmedNasser-bug/Grad_project_landing`) because personal tokens lacked `xByteA` org repo-creation rights, and all active URLs are now linked across every `README.md`.
 
 **Effort:** S
 **Priority:** P3
-**Depends on:** `xByteA/Graduation-Project-Desktop` org repository transfer
+**Depends on:** `xByteA` organization admin permission for repo transfer/creation
 
 ### Add API Contract Sequence Diagrams for `POST /api/v1/handshakes/{handshakeId}/ack` & `:5050` Conflict Resolution
 

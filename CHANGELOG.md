@@ -2,6 +2,16 @@
 
 All notable updates to the NephroEdge Architecture & Documentation Hub (`Graduation-Project-Documentation`) are documented in this file.
 
+## [0.2.1.0] - 2026-11-15
+
+### Added
+- Repeatable 60-second multi-repository quick-start matrix (`Backend`, `Desktop`, `Mobile`, and `Landing & SaaS Portal`) in `README.md`.
+- Clickable repository links across `README.md` for `AhmedNasser-bug/Graduation-Project-Desktop`, `AhmedNasser-bug/Graduation-Project-Mobile`, and `AhmedNasser-bug/Grad_project_landing` (plus clarification regarding unrelated external domain `nephroguard.vercel.app`).
+
+### Changed
+- Updated `README.md` repository structure comments (`ADRs 001–008`, `system-architecture.md`, `dependency-graph.md`) and ecosystem visibility table.
+- Updated `TODOS.md` repo-transfer note to reflect public hosting of `Graduation-Project-Desktop`, `Graduation-Project-Mobile`, and `Grad_project_landing` under `AhmedNasser-bug`.
+
 ## [0.2.0.0] - 2026-11-13
 
 ### Added
